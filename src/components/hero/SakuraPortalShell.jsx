@@ -4,23 +4,27 @@ import {
   motion,
   AnimatePresence,
   useReducedMotion,
-  LayoutGroup,
 } from "framer-motion";
 import SakuraHero from "@/components/hero/SakuraHero";
 import ModeSwitchBar from "@/components/chat/ModeSwitchBar";
+import InitialLoader from "@/components/layout/InitialLoader";
 
 const DOUBLE_GESTURE_WINDOW_MS = 1800;
 const GESTURE_COOLDOWN_MS = 320; // prevents one trackpad flick from counting twice
+const PORTAL_EASE = [0.22, 1, 0.36, 1];
 
 export default function SakuraPortalShell({ children }) {
   const prefersReducedMotion = useReducedMotion();
 
-  const [isChatOpen, setIsChatOpen] = useState(false);
+  // Starting page IS the Sakura AI Chat screen
+  const [isChatOpen, setIsChatOpen] = useState(true);
+  const [openOrigin, setOpenOrigin] = useState("initial"); // "initial" | "pill" | "top"
+  const [loaderDone, setLoaderDone] = useState(false);
   const [messages, setMessages] = useState([]);
   const [toast, setToast] = useState(null); // { type: "ai" | "portfolio" | "hint", text?: string }
   const [returnPulse, setReturnPulse] = useState(false);
 
-  const isChatOpenRef = useRef(false);
+  const isChatOpenRef = useRef(true);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
   const upCountRef = useRef(0);
@@ -46,19 +50,31 @@ export default function SakuraPortalShell({ children }) {
     if (upResetTimerRef.current) clearTimeout(upResetTimerRef.current);
   }, []);
 
-  const openSakura = useCallback(() => {
-    resetUpCounter();
-    downWheelAccumRef.current = 0;
-    isChatOpenRef.current = true;
-    setIsChatOpen(true);
-    document.body.style.overflow = "hidden";
-    window.dispatchEvent(
-      new CustomEvent("sakura:scroll-lock", { detail: { locked: true } })
-    );
-    showToast({ type: "ai" }, 2200);
-    triggerPulse();
+  const handleLoaderComplete = useCallback(() => {
+    setLoaderDone(true);
     window.dispatchEvent(new Event("sakura:focus"));
-  }, [resetUpCounter, showToast, triggerPulse]);
+  }, []);
+
+  const openSakura = useCallback(
+    (origin = "top") => {
+      resetUpCounter();
+      downWheelAccumRef.current = 0;
+      setOpenOrigin(origin);
+      isChatOpenRef.current = true;
+      setIsChatOpen(true);
+      document.body.style.overflow = "hidden";
+      window.dispatchEvent(
+        new CustomEvent("sakura:scroll-lock", { detail: { locked: true } })
+      );
+      window.dispatchEvent(
+        new CustomEvent("sakura:mode", { detail: { mode: "ai", origin } })
+      );
+      showToast({ type: "ai" }, 2200);
+      triggerPulse();
+      window.dispatchEvent(new Event("sakura:focus"));
+    },
+    [resetUpCounter, showToast, triggerPulse]
+  );
 
   const closeSakura = useCallback(
     (targetSelector = null) => {
@@ -69,6 +85,9 @@ export default function SakuraPortalShell({ children }) {
       document.body.style.overflow = "";
       window.dispatchEvent(
         new CustomEvent("sakura:scroll-lock", { detail: { locked: false } })
+      );
+      window.dispatchEvent(
+        new CustomEvent("sakura:mode", { detail: { mode: "portfolio" } })
       );
       showToast({ type: "portfolio" }, 2000);
 
@@ -88,6 +107,20 @@ export default function SakuraPortalShell({ children }) {
     [resetUpCounter, showToast]
   );
 
+  // Lock page scroll on initial load while Sakura AI is the starting screen
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    window.dispatchEvent(
+      new CustomEvent("sakura:scroll-lock", { detail: { locked: true } })
+    );
+    return () => {
+      document.body.style.overflow = "";
+      window.dispatchEvent(
+        new CustomEvent("sakura:scroll-lock", { detail: { locked: false } })
+      );
+    };
+  }, []);
+
   // Register one upward scroll or ArrowUp gesture at the top of the portfolio
   const registerTopUpGesture = useCallback(() => {
     const now = Date.now();
@@ -99,7 +132,7 @@ export default function SakuraPortalShell({ children }) {
     if (upResetTimerRef.current) clearTimeout(upResetTimerRef.current);
 
     if (upCountRef.current >= 2) {
-      openSakura();
+      openSakura("top");
     } else {
       showToast(
         { type: "hint", text: "Scroll up or press ↑ once more for Sakura AI" },
@@ -121,7 +154,7 @@ export default function SakuraPortalShell({ children }) {
         e.preventDefault();
         if (e.deltaY > 0) {
           downWheelAccumRef.current += e.deltaY;
-          if (downWheelAccumRef.current > 110) {
+          if (downWheelAccumRef.current > 100) {
             closeSakura();
           }
         } else {
@@ -145,6 +178,8 @@ export default function SakuraPortalShell({ children }) {
 
       if (isChatOpenRef.current) {
         if (e.key === "Escape") {
+          closeSakura();
+        } else if (!isTypingField && e.key === "ArrowDown") {
           closeSakura();
         }
         return;
@@ -218,60 +253,121 @@ export default function SakuraPortalShell({ children }) {
       window.removeEventListener("touchstart", handleTouchStart);
       window.removeEventListener("touchmove", handleTouchMove);
       document.removeEventListener("click", handleNavLinkClick, true);
-      document.body.style.overflow = "";
-      window.dispatchEvent(
-        new CustomEvent("sakura:scroll-lock", { detail: { locked: false } })
-      );
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
       if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current);
       if (upResetTimerRef.current) clearTimeout(upResetTimerRef.current);
     };
   }, [closeSakura, registerTopUpGesture, resetUpCounter]);
 
+  // Origin-aware portal animation for opening/closing Sakura AI
+  const getOverlayInitial = () => {
+    if (prefersReducedMotion || openOrigin === "initial") {
+      return { opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0% 0% 0% round 0px)" };
+    }
+    if (openOrigin === "pill") {
+      return {
+        opacity: 0.9,
+        scale: 0.97,
+        y: 12,
+        clipPath: "circle(0% at calc(100% - 76px) calc(100% - 36px))",
+      };
+    }
+    return {
+      opacity: 0.95,
+      y: -32,
+      scale: 0.985,
+      clipPath: "inset(0% 0% 100% 0% round 0px 0px 44px 44px)",
+    };
+  };
+
+  const getOverlayAnimate = () => {
+    if (prefersReducedMotion) {
+      return { opacity: 1, y: 0, scale: 1 };
+    }
+    return {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      clipPath:
+        openOrigin === "pill"
+          ? "circle(155% at calc(100% - 76px) calc(100% - 36px))"
+          : "inset(0% 0% 0% 0% round 0px 0px 0px 0px)",
+    };
+  };
+
+  const getOverlayExit = () => {
+    if (prefersReducedMotion) {
+      return { opacity: 0, transition: { duration: 0.25 } };
+    }
+    return {
+      opacity: 0.85,
+      y: -36,
+      scale: 0.96,
+      clipPath: "inset(0% 0% 100% 0% round 0px 0px 48px 48px)",
+      transition: { duration: 0.56, ease: PORTAL_EASE },
+    };
+  };
+
   return (
-    <LayoutGroup id="sakura-portal">
-      {/* Default Active View: Normal Portfolio (lands straight on Hero section at top) */}
+    <>
+      {/* Sleek Initial Loading Screen revealing the Sakura AI start page */}
+      <InitialLoader onComplete={handleLoaderComplete} />
+
+      {/* Portfolio / Hero Stage (recedes smoothly in depth while Sakura AI is active) */}
       <motion.div
+        initial={
+          prefersReducedMotion
+            ? false
+            : { scale: 0.93, opacity: 0.18, y: 36 }
+        }
         animate={
           prefersReducedMotion
-            ? undefined
+            ? { opacity: isChatOpen ? 0 : 1 }
             : isChatOpen
-            ? { scale: 0.94, opacity: 0.3, filter: "blur(6px)" }
-            : { scale: 1, opacity: 1, filter: "blur(0px)" }
+            ? { scale: 0.93, opacity: 0.18, y: 36 }
+            : { scale: 1, opacity: 1, y: 0 }
         }
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        style={{ transformOrigin: "center top" }}
-        className="relative z-10"
+        transition={{ duration: 0.62, ease: PORTAL_EASE }}
+        style={{ transformOrigin: "center top", willChange: "transform, opacity" }}
+        className={`relative z-10 ${isChatOpen ? "pointer-events-none select-none" : ""}`}
       >
         {children}
       </motion.div>
 
-      {/* Sakura AI Mode Full-Screen Overlay (opens on 2x scroll-up / 2x ArrowUp at top, or click "Ask Sakura") */}
+      {/* Ambient depth scrim during AI ↔ Hero transitions */}
+      <AnimatePresence>
+        {isChatOpen && (
+          <motion.div
+            key="sakura-depth-scrim"
+            aria-hidden="true"
+            initial={{ opacity: openOrigin === "initial" ? 1 : 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: PORTAL_EASE }}
+            className="fixed inset-0 z-30 pointer-events-none bg-slate-950/30 dark:bg-black/45 backdrop-blur-[3px]"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Sakura AI Full-Screen Workspace (Starting screen + origin-aware portal morph) */}
       <AnimatePresence>
         {isChatOpen && (
           <motion.section
             key="sakura-overlay"
-            initial={
-              prefersReducedMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: -36, scale: 0.97 }
-            }
-            animate={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { opacity: 1, y: 0, scale: 1 }
-            }
-            exit={
-              prefersReducedMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: -28, scale: 0.97 }
-            }
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            initial={getOverlayInitial()}
+            animate={getOverlayAnimate()}
+            exit={getOverlayExit()}
+            transition={{
+              duration: openOrigin === "pill" ? 0.64 : 0.56,
+              ease: PORTAL_EASE,
+            }}
+            style={{ willChange: "clip-path, transform, opacity" }}
             aria-label="Sakura AI Assistant"
-            className="fixed inset-x-0 top-0 h-dvh z-40 overflow-hidden overscroll-contain"
+            className="fixed inset-x-0 top-0 h-dvh z-40 overflow-hidden overscroll-contain shadow-2xl"
           >
             <SakuraHero
               isHeroActive={isChatOpen}
+              isEntered={loaderDone}
               isLocked={true}
               returnPulse={returnPulse}
               messages={messages}
@@ -282,12 +378,12 @@ export default function SakuraPortalShell({ children }) {
         )}
       </AnimatePresence>
 
-      {/* Morphing "Ask Sakura ↑" Pill (Portfolio Mode) + Mode / Hint Toast */}
+      {/* Floating "Ask Sakura ↑" Pill (Portfolio Mode) + Mode / Hint Toast */}
       <ModeSwitchBar
         mode={isChatOpen ? "ai" : "portfolio"}
         toast={toast}
-        onBackToSakura={openSakura}
+        onBackToSakura={() => openSakura("pill")}
       />
-    </LayoutGroup>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Github, Linkedin } from "lucide-react";
 import { useUser } from "@/context/UserContext";
@@ -7,10 +8,24 @@ import { Button } from "@/components/ui/button";
 import { Photo3DEnvironment } from "@/components/3d/Photo3DEnvironment";
 import { useTheme } from "@/context/ThemeContext";
 
+const HERO_EASE = [0.22, 1, 0.36, 1];
+
 export default function Hero({ sectionId = "hero" }) {
   const { personalInfo } = useUser();
   const { projectCount } = useProjects();
   const { isDark } = useTheme();
+  const [revealKey, setRevealKey] = useState(0);
+
+  // Re-trigger smooth staggered Hero entrance whenever transitioning from Sakura AI → Portfolio
+  useEffect(() => {
+    const handleMode = (e) => {
+      if (e?.detail?.mode === "portfolio") {
+        setRevealKey((k) => k + 1);
+      }
+    };
+    window.addEventListener("sakura:mode", handleMode);
+    return () => window.removeEventListener("sakura:mode", handleMode);
+  }, []);
 
   const shortSummary ="Full Stack & AI Engineer crafting high-performance MERN & Python web applications, intelligent automation, and scalable real-time systems.";
 
@@ -19,9 +34,10 @@ export default function Hero({ sectionId = "hero" }) {
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
         {/* Left Column: Heading & CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          key={`hero-left-${revealKey}`}
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.72, delay: revealKey > 0 ? 0.12 : 0, ease: HERO_EASE }}
           className="lg:col-span-7 min-w-0 space-y-6 text-center lg:text-left"
         >
           {/* Status Badge */}
@@ -116,9 +132,10 @@ export default function Hero({ sectionId = "hero" }) {
 
         {/* Right Column: Profile Image with 3D Environment */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          key={`hero-right-${revealKey}`}
+          initial={{ opacity: 0, scale: 0.92, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.78, delay: revealKey > 0 ? 0.2 : 0.15, ease: HERO_EASE }}
           className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end"
         >
           <Photo3DEnvironment

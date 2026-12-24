@@ -174,6 +174,7 @@ const LAYOUT_SPRING = { type: "spring", stiffness: 280, damping: 28, mass: 0.85 
 
 export default function SakuraHero({
   isHeroActive = true,
+  isEntered = true,
   isLocked = false,
   returnPulse = false,
   messages: controlledMessages,
@@ -320,12 +321,17 @@ export default function SakuraHero({
     setTimeout(() => inputRef.current?.focus(), 150);
   };
 
-  // Reusable prompt bar (shares layoutId for both center→bottom and hero→floating-pill morph)
+  // Reusable prompt bar (smooth internal center → bottom glide without cross-tree layoutId jumps)
   const renderPromptBar = (maxWidthClass = "max-w-2xl") => (
-    <div className={`w-full ${maxWidthClass} min-h-[56px] sm:min-h-[64px] flex items-center justify-center`}>
+    <motion.div
+      layout
+      initial={false}
+      animate={isEntered ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 18, scale: 0.97 }}
+      transition={{ ...LAYOUT_SPRING, delay: isEntered ? 0.14 : 0 }}
+      className={`w-full ${maxWidthClass} min-h-[56px] sm:min-h-[64px] flex items-center justify-center`}
+    >
       {isHeroActive ? (
         <motion.form
-          layoutId="sakura-prompt-morph"
           onSubmit={handleSubmit}
           transition={LAYOUT_SPRING}
           className="w-full"
@@ -392,7 +398,7 @@ export default function SakuraHero({
       ) : (
         <div aria-hidden="true" className="h-[56px] sm:h-[64px] w-full" />
       )}
-    </div>
+    </motion.div>
   );
 
   // Reusable quick prompt chips row (optionally compact 4 pills for idle hero)
@@ -493,10 +499,14 @@ export default function SakuraHero({
         {!hasMessages ? (
           <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-4 sm:gap-5 py-4 sm:py-8">
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.35 }}
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              animate={
+                isEntered
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 20, scale: 0.97 }
+              }
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.48, delay: isEntered ? 0.06 : 0, ease: [0.22, 1, 0.36, 1] }}
               className="text-center max-w-xl mx-auto px-2"
             >
               <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
@@ -511,12 +521,21 @@ export default function SakuraHero({
             {renderPromptBar("max-w-2xl")}
 
             {/* 4 Clean Quick Chips (matches reference mockup) */}
-            {renderPromptChips(false)}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.45, delay: isEntered ? 0.22 : 0, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {renderPromptChips(false)}
+            </motion.div>
 
             {/* Scroll Cue tucked directly under chips */}
-            <button
+            <motion.button
               type="button"
               onClick={handleScrollToPortfolio}
+              initial={{ opacity: 0, y: 10 }}
+              animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              transition={{ duration: 0.42, delay: isEntered ? 0.3 : 0, ease: [0.22, 1, 0.36, 1] }}
               className={`group mt-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-center transition-colors cursor-pointer ${
                 isDark
                   ? "text-cyan-300/90 hover:text-cyan-200"
@@ -532,7 +551,7 @@ export default function SakuraHero({
               >
                 <ArrowDown className="h-3.5 w-3.5" />
               </motion.span>
-            </button>
+            </motion.button>
           </div>
         ) : (
           <>

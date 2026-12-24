@@ -78,6 +78,11 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');var r=document.documentElement;if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches)){r.classList.remove('dark');r.classList.add('light');}else{r.classList.add('dark');r.classList.remove('light');}}catch(e){}})();`,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({

@@ -20,7 +20,7 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1 w-full overflow-x-clip">
-        {/* Default: Normal Portfolio (Top = Hero section). 2x scroll-up / ArrowUp at top opens Sakura AI. */}
+        {/* Starting screen: Sakura AI chat. Scroll ↓ / click reveals Hero & full portfolio. */}
         <SakuraPortalShell>
           <div className="space-y-12">
             <Container>

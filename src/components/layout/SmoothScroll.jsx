@@ -34,7 +34,27 @@ export function SmoothScroll({ children }) {
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
+    // 4. Allow Sakura dual-mode shell to pause/resume Lenis cleanly
+    const handleScrollLock = (e) => {
+      if (e?.detail?.locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
+    const handleScrollTo = (e) => {
+      const target = e?.detail?.target ?? 0;
+      const offset = e?.detail?.offset ?? 0;
+      lenis.scrollTo(target, { offset, duration: e?.detail?.duration ?? 0.9 });
+    };
+
+    window.addEventListener("sakura:scroll-lock", handleScrollLock);
+    window.addEventListener("sakura:scroll-to", handleScrollTo);
+
     return () => {
+      window.removeEventListener("sakura:scroll-lock", handleScrollLock);
+      window.removeEventListener("sakura:scroll-to", handleScrollTo);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
     };

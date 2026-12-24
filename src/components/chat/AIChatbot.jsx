@@ -1,9 +1,11 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bot, X, Send, Sparkles, User } from "lucide-react";
 
 export function AIChatbot() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [showToast, setShowToast] = useState(true);
   const [inputMessage, setInputMessage] = useState("");
@@ -104,6 +106,9 @@ export function AIChatbot() {
       handleSendMessage();
     }
   };
+
+  // On "/", Sakura lives directly in the hero + ModeSwitchBar handles "Ask Sakura"
+  if (pathname === "/") return null;
 
   return (
     <>

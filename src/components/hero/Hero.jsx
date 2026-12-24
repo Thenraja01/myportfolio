@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Photo3DEnvironment } from "@/components/3d/Photo3DEnvironment";
 import { useTheme } from "@/context/ThemeContext";
 
-export default function Hero() {
+export default function Hero({ sectionId = "hero" }) {
   const { personalInfo } = useUser();
   const { projectCount } = useProjects();
   const { isDark } = useTheme();
@@ -15,7 +15,7 @@ export default function Hero() {
   const shortSummary ="Full Stack & AI Engineer crafting high-performance MERN & Python web applications, intelligent automation, and scalable real-time systems.";
 
   return (
-    <section id="hero" className="relative min-h-[90vh] flex flex-col justify-center pt-28 pb-16 overflow-hidden">
+    <section id={sectionId} className="relative min-h-[90vh] flex flex-col justify-center pt-28 pb-16 overflow-hidden">
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Column: Heading & CTA */}
         <motion.div
@@ -36,10 +36,10 @@ export default function Hero() {
           {/* Name & Headline */}
           <div className="space-y-3">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 transition-colors">
-              {personalInfo.name}
+              {personalInfo.name || "Then Raja M"}
             </h1>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent">
-              {personalInfo.title}
+              {personalInfo.title || "Full Stack Developer & AI-Integrated Engineer"}
             </h2>
           </div>
 
@@ -57,61 +57,57 @@ export default function Hero() {
             </a>
 
             <a href={personalInfo.resume || "/Then_Raja_Resume.docx"} target="_blank" rel="noopener noreferrer">
-              <Button variant="default" size="lg">
+              <Button variant="secondary" size="lg">
                 <Download size={18} /> Resume
               </Button>
             </a>
 
             {/* Social Icons */}
             <div className="flex items-center gap-2 pl-2">
-              {personalInfo.github && (
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-3 rounded-full bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-100 hover:border-indigo-500/40 shadow-sm transition-all"
-                  aria-label="GitHub"
-                >
-                  <Github size={18} />
-                </a>
-              )}
-              {personalInfo.linkedin && (
-                <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-3 rounded-full bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-100 hover:border-indigo-500/40 shadow-sm transition-all"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={18} />
-                </a>
-              )}
+              <a
+                href={personalInfo.github || "https://github.com/Thenraja01"}
+                target="_blank"
+                rel="noreferrer"
+                className="p-3 rounded-full bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-100 hover:border-indigo-500/40 shadow-sm transition-all"
+                aria-label="GitHub"
+              >
+                <Github size={18} />
+              </a>
+              <a
+                href={personalInfo.linkedin || "https://linkedin.com/in/thenraja-m"}
+                target="_blank"
+                rel="noreferrer"
+                className="p-3 rounded-full bg-white/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-100 hover:border-indigo-500/40 shadow-sm transition-all"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={18} />
+              </a>
             </div>
           </div>
 
           {/* Quick Metrics */}
-          <div className="pt-6 bg-yellow/80 text-black grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-900 max-w-lg mx-auto lg:mx-0 transition-colors">
+          <div className="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto lg:mx-0 transition-colors">
             <div>
-              <div className="text-2xl font-bold text-yellow-900 dark:text-slate-100 font-mono transition-colors">
-                {projectCount}+
+              <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono transition-colors">
+                {projectCount || 10}+
               </div>
-              <div className="text-xs text-yellow-500 dark:text-slate-400 font-mono uppercase">
+              <div className="text-xs font-semibold text-slate-600 dark:text-slate-400 font-mono uppercase tracking-wide">
                 Projects Built
               </div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-yellow-900 dark:text-slate-100 font-mono transition-colors">
+              <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono transition-colors">
                 3+
               </div>
-              <div className="text-xs text-yellow-500 dark:text-slate-400 font-mono uppercase">
+              <div className="text-xs font-semibold text-slate-600 dark:text-slate-400 font-mono uppercase tracking-wide">
                 Internships
               </div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-yellow-900 dark:text-slate-100 font-mono transition-colors">
+              <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono transition-colors">
                 11
               </div>
-              <div className="text-xs text-yellow-500 dark:text-slate-400 font-mono uppercase">
+              <div className="text-xs font-semibold text-slate-600 dark:text-slate-400 font-mono uppercase tracking-wide">
                 Certifications
               </div>
             </div>

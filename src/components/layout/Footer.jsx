@@ -1,6 +1,7 @@
 "use client";
 import { useUser } from "@/context/UserContext";
-import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export default function Footer() {
   const { personalInfo } = useUser();
@@ -19,39 +20,7 @@ export default function Footer() {
         </div>
 
         {/* Socials */}
-        <div className="flex items-center gap-4">
-          {personalInfo.github && (
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="p-3 rounded-full bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/50 shadow-xs transition-all"
-            >
-              <Github size={18} />
-            </a>
-          )}
-          {personalInfo.linkedin && (
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="p-3 rounded-full bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/50 shadow-xs transition-all"
-            >
-              <Linkedin size={18} />
-            </a>
-          )}
-          {personalInfo.email && (
-            <a
-              href={`mailto:${personalInfo.email}`}
-              aria-label="Email"
-              className="p-3 rounded-full bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/50 shadow-xs transition-all"
-            >
-              <Mail size={18} />
-            </a>
-          )}
-        </div>
+        <SocialLinks socials={personalInfo} variant="footer" />
 
         {/* Copyright & Back to Top */}
         <div className="flex items-center gap-6">

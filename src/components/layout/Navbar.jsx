@@ -1,26 +1,23 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Github,
-  Linkedin,
-  Mail,
   Menu,
   X,
   Sun,
   Moon,
 } from "lucide-react";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { useTheme } from "@/context/ThemeContext";
 import { useUser } from "@/context/UserContext";
 
 export const navItems = [
-  { label: "HOME",       id: "hero" },
-  { label: "SKILLS",     id: "skills" },
-  { label: "EXPERIENCE", id: "experience" },
-  { label: "PROJECTS",   id: "projects" },
-  { label: "EDUCATION",  id: "education" },
+  { label: "Home",       id: "hero" },
+  { label: "Skills",     id: "skills" },
+  { label: "Experience", id: "experience" },
+  { label: "Projects",   id: "projects" },
+  { label: "Education",  id: "education" },
 ];
 
 function scrollToSection(id) {
@@ -53,9 +50,9 @@ export default function Navbar() {
 
   /* ── active-section detection ── */
   useEffect(() => {
-    if (!isHome) { 
-      setActive((prev) => (prev !== "" ? "" : prev)); 
-      return; 
+    if (!isHome) {
+      setActive((prev) => (prev !== "" ? "" : prev));
+      return;
     }
 
     const observer = new IntersectionObserver(
@@ -70,7 +67,7 @@ export default function Navbar() {
       },
       {
         threshold: [0.05, 0.15, 0.3, 0.5],
-        rootMargin: "-70px 0px -35% 0px",
+        rootMargin: "-80px 0px -35% 0px",
       }
     );
 
@@ -102,55 +99,30 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.55, ease: "easeOut" }}
-        className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-[1240px] rounded-full transition-all duration-300 border shadow-xl backdrop-blur-2xl ${
+      <header
+        className={`fixed top-0 inset-x-0 z-50 w-full border-b backdrop-blur-xl transition-all duration-300 ${
           isDark
-            ? "bg-slate-950/85 border-slate-800/80 text-slate-100 shadow-black/40"
-            : "bg-white/85 border-slate-200/80 text-[#e8e5e5] shadow-slate-200/50"
-        } ${scrolled ? "py-2 px-5" : "py-2.5 px-6"}`}
+            ? "bg-slate-950/90 border-slate-800/80 text-slate-100"
+            : "bg-white/95 border-slate-200 text-slate-900"
+        } ${scrolled ? (isDark ? "shadow-lg shadow-black/30" : "shadow-sm") : ""}`}
       >
-        <div className="flex items-center justify-between">
+        <div
+          className={`mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 transition-all duration-300 ${
+            scrolled ? "h-16" : "h-20"
+          }`}
+        >
+          {/* Logo */}
+          <a
+            href="#hero"
+            onClick={(e) => handleNavClick(e, "hero")}
+            className="text-xl sm:text-2xl font-bold tracking-tight shrink-0 whitespace-nowrap"
+          >
+            THEN
+            <span className="text-indigo-600 dark:text-indigo-400">RAJA</span>.
+          </a>
 
-          {/* Left — social icons */}
-          <div className="flex items-center gap-1.5">
-            {socials.github && (
-              <a
-                href={socials.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="p-2 rounded-full text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all hover:scale-105 active:scale-95"
-              >
-                <Github size={17} />
-              </a>
-            )}
-            {socials.linkedin && (
-              <a
-                href={socials.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="p-2 rounded-full text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all hover:scale-105 active:scale-95"
-              >
-                <Linkedin size={17} />
-              </a>
-            )}
-            {socials.email && (
-              <a
-                href={`mailto:${socials.email}`}
-                aria-label="Email"
-                className="p-2 rounded-full text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all hover:scale-105 active:scale-95"
-              >
-                <Mail size={17} />
-              </a>
-            )}
-          </div>
-
-          {/* Center — nav links (desktop) */}
-          <div className="hidden md:flex items-center gap-1">
+          {/* Desktop Navigation */}
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
             {navItems.map(({ label, id }) => {
               const isActive = isHome && activeSection === id;
               return (
@@ -158,62 +130,84 @@ export default function Navbar() {
                   key={id}
                   href={`#${id}`}
                   onClick={(e) => handleNavClick(e, id)}
-                  className={`relative px-4 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 ${
+                  className={`relative inline-flex h-9 items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40"
-                      : "text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/50"
+                      ? "text-slate-900 dark:text-slate-100"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100"
                   }`}
                 >
-                  {label}
                   {isActive && (
                     <motion.span
-                      layoutId="activeNavPill"
-                      className="absolute inset-0 rounded-full ring-1 ring-indigo-500/40 dark:ring-indigo-400/40"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      layoutId="activeNavLink"
+                      className={`absolute inset-0 rounded-md ${
+                        isDark ? "bg-slate-800/80" : "bg-slate-100"
+                      }`}
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     />
                   )}
+                  <span className="relative z-10">{label}</span>
                 </a>
               );
             })}
-          </div>
+          </nav>
 
-          {/* Right — theme + mobile menu */}
-          <div className="flex items-center gap-2">
+          {/* Actions */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Desktop Social Icons */}
+            <SocialLinks socials={socials} variant="nav" className="hidden lg:flex" />
+
+            {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
               aria-label="Toggle Theme"
-              className="p-2 rounded-full text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all hover:scale-105 active:scale-95"
               title={`Switch to ${isDark ? "Light" : "Dark"} Mode`}
+              className="p-2 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
             >
-              {isDark ? <Sun size={18} className="text-amber-400" /> : <Moon size={18} className="text-indigo-600" />}
+              {isDark ? (
+                <Sun className="h-[18px] w-[18px] text-amber-400" />
+              ) : (
+                <Moon className="h-[18px] w-[18px] text-slate-700" />
+              )}
             </button>
 
+            {/* Primary CTA */}
+            <a
+              href="#contact"
+              onClick={(e) => handleNavClick(e, "contact")}
+              className="hidden sm:inline-flex items-center rounded-full bg-slate-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 dark:bg-white dark:text-slate-950 dark:hover:bg-indigo-400"
+            >
+              Contact
+            </a>
+
+            {/* Mobile Menu Button */}
             <button
-              className="md:hidden p-2 rounded-full text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:bg-slate-800/60 transition-colors"
+              className="md:hidden p-2 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
               onClick={() => setMobileOpen((o) => !o)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
-      </motion.nav>
+      </header>
 
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -16, scale: 0.97 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className={`md:hidden fixed top-[4.5rem] left-1/2 -translate-x-1/2 w-[92%] max-w-sm z-50 rounded-3xl p-5 shadow-2xl backdrop-blur-2xl border ${
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className={`md:hidden fixed inset-x-0 z-40 border-b px-4 py-4 shadow-lg backdrop-blur-xl ${
+              scrolled ? "top-16" : "top-20"
+            } ${
               isDark
                 ? "bg-slate-950/95 border-slate-800/80 text-slate-100"
-                : "bg-white/95 border-slate-200/80 text-slate-900"
+                : "bg-white/95 border-slate-200 text-slate-900"
             }`}
           >
-            <div className="flex flex-col gap-1">
+            <div className="mx-auto max-w-7xl flex flex-col gap-1">
               {navItems.map(({ label, id }) => {
                 const isActive = isHome && activeSection === id;
                 return (
@@ -221,35 +215,31 @@ export default function Navbar() {
                     key={id}
                     href={`#${id}`}
                     onClick={(e) => handleNavClick(e, id)}
-                    className={`px-4 py-3 rounded-xl text-sm font-mono font-bold uppercase tracking-wider transition-all ${
+                    className={`rounded-md px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20"
-                        : "text-slate-700 dark:text-slate-300 hover:text-indigo-600 hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                        ? "bg-slate-100 text-slate-900 dark:bg-slate-800/80 dark:text-slate-100"
+                        : "text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100"
                     }`}
                   >
                     {label}
                   </a>
                 );
               })}
-            </div>
 
-            {/* Mobile socials */}
-            <div className="flex items-center justify-center gap-4 mt-4 pt-4 border-t border-slate-200/60 dark:border-slate-800/60">
-              {socials.github && (
-                <a href={socials.github} target="_blank" rel="noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 transition-colors">
-                  <Github size={19} />
-                </a>
-              )}
-              {socials.linkedin && (
-                <a href={socials.linkedin} target="_blank" rel="noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 transition-colors">
-                  <Linkedin size={19} />
-                </a>
-              )}
-              {socials.email && (
-                <a href={`mailto:${socials.email}`} className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 transition-colors">
-                  <Mail size={19} />
-                </a>
-              )}
+              <a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, "contact")}
+                className="mt-2 inline-flex sm:hidden items-center justify-center rounded-full bg-slate-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 dark:bg-white dark:text-slate-950 dark:hover:bg-indigo-400"
+              >
+                Contact
+              </a>
+
+              {/* Mobile Socials */}
+              <SocialLinks
+                socials={socials}
+                variant="nav"
+                className="justify-center gap-3 mt-3 pt-3 border-t border-slate-200/70 dark:border-slate-800/80"
+              />
             </div>
           </motion.div>
         )}

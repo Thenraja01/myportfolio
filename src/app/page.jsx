@@ -1,8 +1,8 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
+import SakuraPortalShell from "@/components/hero/SakuraPortalShell";
 import Hero from "@/components/hero/Hero";
-import About from "@/components/sections/About";
 import WhatIBuild from "@/components/sections/WhatIBuild";
 import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
@@ -19,48 +19,49 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col justify-between relative bg-transparent text-current">
       <Navbar />
 
-      <main className="flex-1 w-full space-y-12 overflow-x-clip">
-        <Container>
-          <ScrollScene perspective={1200}>
-            <Hero />
-          </ScrollScene>
-        </Container>
+      <main className="flex-1 w-full overflow-x-clip">
+        {/* Default: Normal Portfolio (Top = Hero section). 2x scroll-up / ArrowUp at top opens Sakura AI. */}
+        <SakuraPortalShell>
+          <div className="space-y-12">
+            <Container>
+              <ScrollScene perspective={1200}>
+                <Hero />
+              </ScrollScene>
+            </Container>
 
-        <Container>
-          <About />
-        </Container>
+            <Container>
+              <WhatIBuild />
+            </Container>
 
-        <Container>
-          <WhatIBuild />
-        </Container>
+            <Container>
+              <Skills />
+            </Container>
 
-        <Container>
-          <Skills />
-        </Container>
+            <Container>
+              <Projects />
+            </Container>
 
-        <Container>
-          <Projects />
-        </Container>
+            <Container>
+              <CodingActivity />
+            </Container>
 
-        <Container>
-          <CodingActivity />
-        </Container>
+            <Container>
+              <AIEngineering />
+            </Container>
 
-        <Container>
-          <AIEngineering />
-        </Container>
+            <Experience />
 
-        <Experience />
+            <Education />
 
-        <Education />
+            <Container>
+              <Certifications />
+            </Container>
 
-        <Container>
-          <Certifications />
-        </Container>
-
-        <Container>
-          <Contact />
-        </Container>
+            <Container>
+              <Contact />
+            </Container>
+          </div>
+        </SakuraPortalShell>
       </main>
 
       <Footer />

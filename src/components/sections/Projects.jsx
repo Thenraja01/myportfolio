@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useProjects } from "@/context/ProjectsContext";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FilterTabs } from "@/components/ui/FilterTabs";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Loader2 } from "lucide-react";
 
@@ -27,21 +28,14 @@ export default function Projects() {
       />
 
       {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 my-10">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setFilter(cat)}
-            className={`px-5 py-2.5 rounded-full text-xs font-mono tracking-wider font-semibold transition-all ${
-              filter === cat
-                ? "bg-cyan-600 text-white shadow-lg shadow-cyan-600/30"
-                : "bg-white/80 dark:bg-slate-900 text-slate-700 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-800 shadow-xs"
-            }`}
-          >
-            {cat.toUpperCase()}
-          </button>
-        ))}
-      </div>
+      <FilterTabs
+        className="my-10"
+        variant="cyan"
+        size="md"
+        active={filter}
+        onChange={setFilter}
+        tabs={categories.map((cat) => ({ key: cat, label: cat.toUpperCase() }))}
+      />
 
       {/* Loading Skeleton State */}
       {loading && projects.length === 0 && (

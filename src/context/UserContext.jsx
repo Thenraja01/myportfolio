@@ -7,8 +7,13 @@ import { ref, get } from "firebase/database";
 export const UserContext = createContext();
 
 export function UserProvider({ children }) {
-  const [personalInfo, setPersonalInfo] = useState({});
-  const [objective, setObjective] = useState("");
+  const [personalInfo, setPersonalInfo] = useState({
+    name: "Then Raja M",
+    title: "Full Stack Developer & AI-Integrated Engineer",
+    github: "https://github.com/Thenraja01",
+    linkedin: "https://linkedin.com/in/thenraja-m",
+    resume: "/Then_Raja_Resume.docx",
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -22,7 +27,6 @@ export function UserProvider({ children }) {
         if (snap.exists()) {
           const data = snap.val();
           if (data.personalInfo) setPersonalInfo(data.personalInfo);
-          if (data.objective) setObjective(data.objective);
           setError(null);
         }
       } catch (err) {
@@ -37,7 +41,7 @@ export function UserProvider({ children }) {
   }, []);
 
   return (
-    <UserContext.Provider value={{ personalInfo, objective, loading, error }}>
+    <UserContext.Provider value={{ personalInfo, loading, error }}>
       {children}
     </UserContext.Provider>
   );

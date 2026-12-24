@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useCertifications } from "@/context/CertificationsContext";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FilterTabs } from "@/components/ui/FilterTabs";
 import { CertificationMarquee } from "@/components/certifications/CertificationMarquee";
 import { CertificationModal } from "@/components/certifications/CertificationModal";
 
@@ -37,28 +38,21 @@ export default function Certifications() {
       />
 
       {/* Filter Tabs */}
-      <div className="flex items-center justify-center gap-2 my-8 relative z-20">
-        {[
+      <FilterTabs
+        className="my-8 relative z-20"
+        variant="indigoGlow"
+        size="sm"
+        active={filter}
+        onChange={(key) => {
+          setFilter(key);
+          setSelectedCertIndex(null); // Close modal on filter change
+        }}
+        tabs={[
           { key: "all", label: "ALL CERTIFICATES" },
           { key: "verified", label: "✓ VERIFIED ONLY" },
           { key: "other", label: "WORKSHOPS & EVENTS" },
-        ].map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => {
-              setFilter(tab.key);
-              setSelectedCertIndex(null); // Close modal on filter change
-            }}
-            className={`px-4 py-2 rounded-full text-xs font-mono tracking-wider transition-all ${
-              filter === tab.key
-                ? "bg-indigo-600 text-white font-bold shadow-[0_0_15px_rgba(79,70,229,0.5)]"
-                : "bg-white/80 dark:bg-slate-900 text-slate-700 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-800 shadow-xs"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+        ]}
+      />
 
       {/* Certification Marquee */}
       <div className="mt-4 -mx-4 md:-mx-12  relative z-10">

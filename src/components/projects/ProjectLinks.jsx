@@ -13,7 +13,7 @@ export function ProjectLinks({ github, liveDemo }) {
     github && typeof github === "string" && github.trim() !== "";
 
   return (
-    <div className="flex items-center gap-3 pt-4 border-t border-slate-900">
+    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-4 border-t border-slate-900">
       {hasValidGithub && (
         <a
           href={github}

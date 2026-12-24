@@ -156,19 +156,46 @@ export default function Navbar() {
             {/* Desktop Social Icons */}
             <SocialLinks socials={socials} variant="nav" className="hidden lg:flex" />
 
-            {/* Theme Toggle */}
-            <button
+            {/* Theme Toggle with Morphing Sun/Moon Transform */}
+            <motion.button
+              type="button"
               onClick={toggleTheme}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.9, rotate: isDark ? 20 : -20 }}
               aria-label="Toggle Theme"
               title={`Switch to ${isDark ? "Light" : "Dark"} Mode`}
-              className="p-2 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
+              className={`relative overflow-hidden inline-flex min-h-[44px] min-w-[44px] md:min-h-9 md:min-w-9 items-center justify-center p-2 rounded-full border transition-colors cursor-pointer ${
+                isDark
+                  ? "border-slate-800/90 bg-slate-900/70 text-amber-300 hover:border-amber-400/40 hover:bg-slate-800/90 hover:shadow-[0_0_16px_rgba(251,191,36,0.22)]"
+                  : "border-slate-200 bg-slate-100/80 text-indigo-600 hover:border-indigo-300 hover:bg-white hover:shadow-[0_0_16px_rgba(99,102,241,0.18)]"
+              }`}
             >
-              {isDark ? (
-                <Sun className="h-[18px] w-[18px] text-amber-400" />
-              ) : (
-                <Moon className="h-[18px] w-[18px] text-slate-700" />
-              )}
-            </button>
+              <AnimatePresence mode="wait" initial={false}>
+                {isDark ? (
+                  <motion.span
+                    key="sun"
+                    initial={{ opacity: 0, rotate: -90, scale: 0.5 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 22 }}
+                    className="flex items-center justify-center"
+                  >
+                    <Sun className="h-[18px] w-[18px] text-amber-400" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="moon"
+                    initial={{ opacity: 0, rotate: 90, scale: 0.5 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: -90, scale: 0.5 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 22 }}
+                    className="flex items-center justify-center"
+                  >
+                    <Moon className="h-[18px] w-[18px] text-indigo-600" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.button>
 
             {/* Primary CTA */}
             <a
@@ -181,9 +208,10 @@ export default function Navbar() {
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden p-2 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
+              className="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
               onClick={() => setMobileOpen((o) => !o)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -199,8 +227,10 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className={`md:hidden fixed inset-x-0 z-40 border-b px-4 py-4 shadow-lg backdrop-blur-xl ${
-              scrolled ? "top-16" : "top-20"
+            className={`md:hidden fixed inset-x-0 z-40 border-b px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain transition-[top] duration-300 shadow-lg backdrop-blur-xl ${
+              scrolled
+                ? "top-16 max-h-[calc(100dvh-4rem)]"
+                : "top-20 max-h-[calc(100dvh-5rem)]"
             } ${
               isDark
                 ? "bg-slate-950/95 border-slate-800/80 text-slate-100"
@@ -215,7 +245,7 @@ export default function Navbar() {
                     key={id}
                     href={`#${id}`}
                     onClick={(e) => handleNavClick(e, id)}
-                    className={`rounded-md px-4 py-2.5 text-sm font-medium transition-colors ${
+                    className={`min-h-[44px] flex items-center rounded-md px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
                         ? "bg-slate-100 text-slate-900 dark:bg-slate-800/80 dark:text-slate-100"
                         : "text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100"
@@ -229,7 +259,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, "contact")}
-                className="mt-2 inline-flex sm:hidden items-center justify-center rounded-full bg-slate-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 dark:bg-white dark:text-slate-950 dark:hover:bg-indigo-400"
+                className="mt-2 min-h-[44px] inline-flex sm:hidden items-center justify-center rounded-full bg-slate-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-600 dark:bg-white dark:text-slate-950 dark:hover:bg-indigo-400"
               >
                 Contact
               </a>

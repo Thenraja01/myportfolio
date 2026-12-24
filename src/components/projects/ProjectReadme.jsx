@@ -7,7 +7,7 @@ import { BookOpen, ExternalLink } from "lucide-react";
 export function ProjectReadme({ content, htmlUrl }) {
   if (!content) {
     return (
-      <div className="glass-card-morphism p-8 rounded-3xl text-center space-y-4">
+      <div className="glass-card-morphism p-6 sm:p-8 rounded-3xl text-center space-y-4">
         <div className="p-3 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 inline-block">
           <BookOpen size={24} />
         </div>
@@ -34,12 +34,12 @@ export function ProjectReadme({ content, htmlUrl }) {
   }
 
   return (
-    <div className="glass-card-morphism p-6 sm:p-10 rounded-3xl space-y-6">
+    <div className="glass-card-morphism p-4 sm:p-8 lg:p-10 rounded-3xl space-y-6 overflow-hidden">
       {/* Header Bar */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-slate-800">
-        <div className="flex items-center gap-2.5 font-mono text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-          <BookOpen size={18} />
-          <span>PROJECT DOCUMENTATION (README.md)</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+        <div className="flex items-center gap-2 font-mono text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider min-w-0">
+          <BookOpen size={18} className="shrink-0" />
+          <span className="truncate">PROJECT DOCUMENTATION (README.md)</span>
         </div>
 
         {htmlUrl && (
@@ -47,7 +47,7 @@ export function ProjectReadme({ content, htmlUrl }) {
             href={htmlUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors shrink-0"
           >
             <span>View Source</span>
             <ExternalLink size={12} />
@@ -56,7 +56,7 @@ export function ProjectReadme({ content, htmlUrl }) {
       </div>
 
       {/* Markdown Content */}
-      <div className="max-w-none space-y-4 text-slate-800 dark:text-slate-200 font-sans">
+      <div className="max-w-none min-w-0 break-words space-y-4 text-slate-800 dark:text-slate-200 font-sans">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           rehypePlugins={[rehypeSanitize]}
@@ -102,7 +102,7 @@ export function ProjectReadme({ content, htmlUrl }) {
               </li>
             ),
             blockquote: ({ children }) => (
-              <blockquote className="border-l-4 border-indigo-500 bg-slate-100/80 dark:bg-slate-900/60 px-5 py-3 rounded-r-2xl my-6 text-slate-700 dark:text-slate-300 text-sm italic">
+              <blockquote className="border-l-4 border-indigo-500 bg-slate-100/80 dark:bg-slate-900/60 px-4 sm:px-5 py-3 rounded-r-2xl my-6 text-slate-700 dark:text-slate-300 text-sm italic">
                 {children}
               </blockquote>
             ),
@@ -159,7 +159,7 @@ export function ProjectReadme({ content, htmlUrl }) {
 
               return (
                 <code
-                  className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs text-indigo-600 dark:text-indigo-300 font-medium"
+                  className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs text-indigo-600 dark:text-indigo-300 font-medium break-words"
                   {...props}
                 >
                   {children}

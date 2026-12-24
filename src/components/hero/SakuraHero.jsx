@@ -322,7 +322,7 @@ export default function SakuraHero({
 
   // Reusable prompt bar (shares layoutId for both center→bottom and hero→floating-pill morph)
   const renderPromptBar = (maxWidthClass = "max-w-2xl") => (
-    <div className={`w-full ${maxWidthClass} min-h-[64px] flex items-center justify-center`}>
+    <div className={`w-full ${maxWidthClass} min-h-[56px] sm:min-h-[64px] flex items-center justify-center`}>
       {isHeroActive ? (
         <motion.form
           layoutId="sakura-prompt-morph"
@@ -350,18 +350,18 @@ export default function SakuraHero({
                 : {}
             }
             transition={{ duration: 0.75, ease: "easeOut" }}
-            className={`relative flex items-center gap-3 rounded-full border p-2 backdrop-blur-2xl transition-colors duration-300 ${
+            className={`relative flex items-center gap-2 sm:gap-3 rounded-full border p-1.5 sm:p-2 backdrop-blur-2xl transition-colors duration-300 ${
               isDark
                 ? "bg-slate-900/85 border-slate-700/80 shadow-[0_12px_40px_-12px_rgba(14,165,233,0.28)] focus-within:border-cyan-400/70"
                 : "bg-white/95 border-white shadow-[0_12px_35px_-10px_rgba(37,99,235,0.18)] focus-within:border-blue-300"
             }`}
           >
             <span
-              className={`shrink-0 h-11 w-11 rounded-full flex items-center justify-center ${
+              className={`shrink-0 h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center ${
                 isDark ? "bg-blue-500/15 text-cyan-300" : "bg-blue-50 text-blue-600"
               }`}
             >
-              <Sparkles className="h-5 w-5" />
+              <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
 
             <input
@@ -383,14 +383,14 @@ export default function SakuraHero({
               type="submit"
               disabled={!input.trim() || isTyping}
               aria-label="Send message"
-              className="shrink-0 h-11 w-11 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/30 transition-all hover:brightness-110 hover:scale-105 active:scale-95 disabled:opacity-45 disabled:hover:scale-100 cursor-pointer"
+              className="shrink-0 h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/30 transition-all hover:brightness-110 hover:scale-105 active:scale-95 disabled:opacity-45 disabled:hover:scale-100 cursor-pointer"
             >
               <Send className="h-4 w-4 -ml-0.5" strokeWidth={2.2} />
             </button>
           </motion.div>
         </motion.form>
       ) : (
-        <div aria-hidden="true" className="h-[64px] w-full" />
+        <div aria-hidden="true" className="h-[56px] sm:h-[64px] w-full" />
       )}
     </div>
   );
@@ -400,7 +400,7 @@ export default function SakuraHero({
     <motion.div
       layout
       transition={LAYOUT_SPRING}
-      className="flex flex-wrap items-center justify-center gap-2"
+      className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
     >
       {(showMoreToggle ? visiblePrompts : PRIMARY_PROMPTS).map(({ label, icon: Icon, query }) => (
         <button
@@ -408,13 +408,13 @@ export default function SakuraHero({
           type="button"
           disabled={isTyping}
           onClick={() => handleSend(query)}
-          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-[13px] font-medium backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full border px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-[13px] font-medium backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 cursor-pointer ${
             isDark
               ? "bg-slate-900/75 border-slate-700/80 text-slate-200 hover:border-cyan-400/60 hover:bg-slate-800/90"
               : "bg-white/85 border-white text-slate-700 shadow-sm hover:bg-white hover:border-blue-200"
           }`}
         >
-          <Icon className="h-3.5 w-3.5 text-blue-600 dark:text-cyan-400" />
+          <Icon className="h-3.5 w-3.5 text-blue-600 dark:text-cyan-400 shrink-0" />
           <span>{label}</span>
         </button>
       ))}
@@ -423,13 +423,13 @@ export default function SakuraHero({
         <button
           type="button"
           onClick={() => setShowMorePrompts((prev) => !prev)}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs sm:text-[13px] font-medium backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-[13px] font-medium backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
             isDark
               ? "bg-slate-900/75 border-slate-700/80 text-slate-300 hover:border-slate-500"
               : "bg-white/85 border-white text-slate-700 shadow-sm hover:bg-white hover:border-blue-200"
           }`}
         >
-          <MoreHorizontal className="h-4 w-4 text-blue-600 dark:text-cyan-400" />
+          <MoreHorizontal className="h-4 w-4 text-blue-600 dark:text-cyan-400 shrink-0" />
           <span>{showMorePrompts ? "Less" : "More"}</span>
         </button>
       )}
@@ -437,12 +437,12 @@ export default function SakuraHero({
   );
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col overflow-hidden">
+    <div className="relative h-dvh w-full flex flex-col overflow-hidden">
       {/* Airy fluid wave background */}
       <SakuraWaveBackdrop isDark={isDark} />
 
       {/* Main inner canvas (clears fixed top Navbar) */}
-      <div className="relative z-10 flex-1 w-full max-w-6xl mx-auto flex flex-col justify-between pt-20 sm:pt-24 pb-6 px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 flex-1 min-h-0 w-full max-w-6xl mx-auto flex flex-col justify-between pt-[88px] sm:pt-24 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6 px-3 sm:px-6 lg:px-8">
 
         {/* ACTIVE STATE ONLY: Top Row — Brand glides to left corner, Clear Chat fades in right corner */}
         <AnimatePresence>
@@ -453,20 +453,20 @@ export default function SakuraHero({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25 }}
-              className="flex items-center justify-between py-2"
+              className="flex items-center justify-between gap-2 py-2 shrink-0"
             >
               <motion.div
                 initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -12 }}
                 transition={{ duration: 0.25 }}
-                className="inline-flex items-center gap-2.5"
+                className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0"
               >
-                <SakuraMark className="h-7 w-9 shrink-0" />
-                <span className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                <SakuraMark className="h-6 w-8 sm:h-7 sm:w-9 shrink-0" />
+                <span className="text-lg sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 truncate">
                   Sakura
                 </span>
-                <Sparkles className="h-4 w-4 text-blue-500 dark:text-cyan-400 -mt-3 -ml-1" />
+                <Sparkles className="h-4 w-4 text-blue-500 dark:text-cyan-400 -mt-3 -ml-1 shrink-0" />
               </motion.div>
 
               <motion.button
@@ -476,13 +476,13 @@ export default function SakuraHero({
                 exit={{ opacity: 0, x: 14, scale: 0.92 }}
                 transition={{ duration: 0.25, delay: 0.08 }}
                 onClick={handleReset}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium backdrop-blur-md transition-all cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 sm:px-3.5 text-xs font-medium backdrop-blur-md transition-all cursor-pointer ${
                   isDark
                     ? "bg-slate-900/75 border-slate-700/80 text-slate-200 hover:bg-slate-800 hover:border-slate-600"
                     : "bg-white/85 border-white/90 text-slate-700 shadow-sm hover:bg-white hover:text-slate-900"
                 }`}
               >
-                <Trash2 className="h-3.5 w-3.5 text-blue-500 dark:text-cyan-400" />
+                <Trash2 className="h-3.5 w-3.5 text-blue-500 dark:text-cyan-400 shrink-0" />
                 <span>Clear Chat</span>
               </motion.button>
             </motion.div>
@@ -491,7 +491,7 @@ export default function SakuraHero({
 
         {/* CENTER CONTENT: Minimal Centered Launchpad OR Active Open Left/Right Messages */}
         {!hasMessages ? (
-          <div className="flex-1 flex flex-col items-center justify-center gap-5 py-8">
+          <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-4 sm:gap-5 py-4 sm:py-8">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -517,7 +517,7 @@ export default function SakuraHero({
             <button
               type="button"
               onClick={handleScrollToPortfolio}
-              className={`group mt-1 inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`group mt-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-center transition-colors cursor-pointer ${
                 isDark
                   ? "text-cyan-300/90 hover:text-cyan-200"
                   : "text-blue-600/90 hover:text-blue-700"
@@ -542,7 +542,7 @@ export default function SakuraHero({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
               data-lenis-prevent
-              className="w-full flex-1 min-h-0 max-h-[54vh] sm:max-h-[58vh] overflow-y-auto px-1 sm:px-2 py-4 space-y-5"
+              className="w-full flex-1 min-h-0 sm:max-h-[58vh] overflow-y-auto overscroll-contain px-0.5 sm:px-2 py-3 sm:py-4 space-y-4 sm:space-y-5"
             >
               {messages.map((msg) => {
                 const isUser = msg.sender === "user";
@@ -552,31 +552,31 @@ export default function SakuraHero({
                     initial={{ opacity: 0, y: 12, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.25, ease: "easeOut" }}
-                    className={`flex items-start gap-3 ${
+                    className={`flex items-start gap-2 sm:gap-3 ${
                       isUser ? "justify-end" : "justify-start"
                     }`}
                   >
                     {/* Left circular Sakura avatar */}
                     {!isUser && (
                       <div
-                        className={`shrink-0 h-10 w-10 rounded-full flex items-center justify-center border backdrop-blur-md shadow-md ${
+                        className={`shrink-0 h-8 w-8 sm:h-10 sm:w-10 rounded-full flex items-center justify-center border backdrop-blur-md shadow-md ${
                           isDark
                             ? "bg-slate-900/90 border-slate-700/80 shadow-black/40"
                             : "bg-white/95 border-white shadow-blue-500/10"
                         }`}
                       >
-                        <SakuraMark className="h-4 w-6" />
+                        <SakuraMark className="h-3.5 w-5 sm:h-4 sm:w-6" />
                       </div>
                     )}
 
                     {/* Message bubble + timestamp */}
                     <div
-                      className={`max-w-[82%] sm:max-w-[68%] flex flex-col ${
+                      className={`min-w-0 max-w-[85%] sm:max-w-[68%] flex flex-col ${
                         isUser ? "items-end" : "items-start"
                       }`}
                     >
                       <div
-                        className={`px-5 py-3 text-sm sm:text-[15px] leading-relaxed ${
+                        className={`max-w-full min-w-0 px-3.5 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-[15px] leading-relaxed break-words [overflow-wrap:anywhere] ${
                           isUser
                             ? "rounded-3xl rounded-tr-md bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-400 text-white shadow-lg shadow-blue-500/20"
                             : isDark
@@ -585,11 +585,11 @@ export default function SakuraHero({
                         }`}
                       >
                         {isUser ? (
-                          <p className="whitespace-pre-wrap font-medium text-white">
+                          <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] font-medium text-white">
                             {msg.text}
                           </p>
                         ) : (
-                          <div className="space-y-1.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-0.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-0.5 [&_a]:text-blue-600 dark:[&_a]:text-cyan-400 [&_a]:underline [&_a]:underline-offset-2 [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-xs [&_code]:font-mono [&_code]:bg-slate-200/70 dark:[&_code]:bg-slate-800 [&_strong]:font-semibold">
+                          <div className="space-y-1.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-0.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-0.5 [&_a]:text-blue-600 dark:[&_a]:text-cyan-400 [&_a]:underline [&_a]:underline-offset-2 [&_a]:break-all [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-xs [&_code]:font-mono [&_code]:bg-slate-200/70 dark:[&_code]:bg-slate-800 [&_code]:break-words [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:p-3 [&_pre]:bg-slate-200/70 dark:[&_pre]:bg-slate-800/90 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:break-normal [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_strong]:font-semibold">
                             <ReactMarkdown
                               remarkPlugins={[remarkGfm]}
                               rehypePlugins={[rehypeSanitize]}
@@ -617,13 +617,13 @@ export default function SakuraHero({
                     {/* Right circular User avatar */}
                     {isUser && (
                       <div
-                        className={`shrink-0 h-10 w-10 rounded-full flex items-center justify-center border backdrop-blur-md shadow-md ${
+                        className={`shrink-0 h-8 w-8 sm:h-10 sm:w-10 rounded-full flex items-center justify-center border backdrop-blur-md shadow-md ${
                           isDark
                             ? "bg-slate-900/90 border-slate-700/80 text-sky-400 shadow-black/40"
                             : "bg-white/95 border-white text-blue-600 shadow-blue-500/10"
                         }`}
                       >
-                        <User className="h-5 w-5" />
+                        <User className="h-4 w-4 sm:h-5 sm:w-5" />
                       </div>
                     )}
                   </motion.div>
@@ -635,19 +635,19 @@ export default function SakuraHero({
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex items-start gap-3 justify-start"
+                  className="flex items-start gap-2 sm:gap-3 justify-start"
                 >
                   <div
-                    className={`shrink-0 h-10 w-10 rounded-full flex items-center justify-center border backdrop-blur-md shadow-md ${
+                    className={`shrink-0 h-8 w-8 sm:h-10 sm:w-10 rounded-full flex items-center justify-center border backdrop-blur-md shadow-md ${
                       isDark
                         ? "bg-slate-900/90 border-slate-700/80"
                         : "bg-white/95 border-white shadow-blue-500/10"
                     }`}
                   >
-                    <SakuraMark className="h-4 w-6" />
+                    <SakuraMark className="h-3.5 w-5 sm:h-4 sm:w-6" />
                   </div>
                   <div
-                    className={`px-5 py-4 rounded-3xl rounded-tl-md border backdrop-blur-xl flex items-center gap-1.5 ${
+                    className={`px-4 py-3.5 sm:px-5 sm:py-4 rounded-3xl rounded-tl-md border backdrop-blur-xl flex items-center gap-1.5 ${
                       isDark
                         ? "bg-slate-900/85 border-slate-700/75"
                         : "bg-white/95 border-white/90 shadow-md shadow-slate-900/5"
@@ -664,14 +664,14 @@ export default function SakuraHero({
             </motion.div>
 
             {/* Bottom Dock: Quick Chips + Full-width Prompt Bar + Scroll Cue */}
-            <div className="w-full space-y-3 pt-2">
+            <div className="w-full shrink-0 space-y-2.5 sm:space-y-3 pt-1.5 sm:pt-2">
               {renderPromptChips(true)}
               {renderPromptBar("max-w-full")}
-              <div className="flex justify-center pt-1">
+              <div className="flex justify-center pt-0.5 sm:pt-1">
                 <button
                   type="button"
                   onClick={handleScrollToPortfolio}
-                  className={`group inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`group inline-flex items-center justify-center gap-1.5 text-xs font-medium text-center transition-colors cursor-pointer ${
                     isDark
                       ? "text-cyan-300/90 hover:text-cyan-200"
                       : "text-blue-600/90 hover:text-blue-700"

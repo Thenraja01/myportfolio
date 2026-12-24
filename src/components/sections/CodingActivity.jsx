@@ -121,33 +121,33 @@ export default function CodingActivity() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/80 p-6 sm:p-8 shadow-2xl backdrop-blur-xl flex flex-col justify-between space-y-6 group hover:border-indigo-500/40 transition-all text-slate-900 dark:text-slate-100"
+            className="lg:col-span-7 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/80 p-5 sm:p-8 shadow-2xl backdrop-blur-xl flex flex-col justify-between space-y-6 group hover:border-indigo-500/40 transition-all text-slate-900 dark:text-slate-100"
           >
             {/* Header */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400">
-                  <Github size={24} />
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400 shrink-0">
+                  <Github size={22} className="sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 transition-colors">
-                    <span>GitHub Contributions</span>
-                    {githubData.loading && <RefreshCw size={14} className="animate-spin text-slate-500" />}
+                <div className="min-w-0">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 transition-colors">
+                    <span className="truncate">GitHub Contributions</span>
+                    {githubData.loading && <RefreshCw size={14} className="animate-spin text-slate-500 shrink-0" />}
                   </h3>
                   <a
                     href={personalInfo.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 mt-0.5"
+                    className="text-xs font-mono text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 mt-0.5 truncate"
                   >
-                    <span>@{githubUsername}</span>
-                    <ExternalLink size={12} />
+                    <span className="truncate">@{githubUsername}</span>
+                    <ExternalLink size={12} className="shrink-0" />
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="text-right">
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="text-left sm:text-right">
                   <div className="text-xl font-extrabold font-mono text-slate-900 dark:text-slate-100 transition-colors">{githubData.repos}</div>
                   <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">Public Repos</div>
                 </div>
@@ -156,7 +156,7 @@ export default function CodingActivity() {
 
             {/* Heatmap Contribution Graph */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-600 dark:text-slate-400">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
                 <span>Contribution Heatmap</span>
                 <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-semibold">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
@@ -164,11 +164,11 @@ export default function CodingActivity() {
                 </span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800/80 overflow-x-auto flex justify-center items-center transition-colors">
+              <div className="p-3 sm:p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800/80 overflow-x-auto flex justify-start lg:justify-center items-center transition-colors">
                 <img
                   src={`https://ghchart.rshah.org/6366f1/${githubUsername}`}
                   alt="GitHub Contribution Grid"
-                  className="min-w-[650px] w-full max-w-full opacity-90 hover:opacity-100 transition-opacity filter drop-shadow"
+                  className="min-w-[650px] w-full max-w-none h-auto opacity-90 hover:opacity-100 transition-opacity filter drop-shadow"
                 />
               </div>
             </div>
@@ -186,18 +186,18 @@ export default function CodingActivity() {
                         href={repo.html_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/60 hover:border-indigo-500/40 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all flex flex-col justify-between space-y-2 group/repo"
+                        className="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/60 hover:border-indigo-500/40 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all flex flex-col justify-between space-y-2 group/repo min-w-0"
                       >
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2 min-w-0">
                           <span className="font-mono text-xs font-bold text-slate-900 dark:text-slate-200 truncate group-hover/repo:text-indigo-600 dark:group-hover/repo:text-indigo-400 transition-colors">
                             {repo.name}
                           </span>
-                          <ExternalLink size={12} className="text-slate-400 dark:text-slate-500 group-hover/repo:text-indigo-600 dark:group-hover/repo:text-indigo-400 transition-colors" />
+                          <ExternalLink size={12} className="shrink-0 text-slate-400 dark:text-slate-500 group-hover/repo:text-indigo-600 dark:group-hover/repo:text-indigo-400 transition-colors" />
                         </div>
                         <p className="text-[11px] text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed transition-colors">
                           {repo.description || "Full-stack project repository."}
                         </p>
-                        <div className="flex items-center gap-3 text-[10px] font-mono text-slate-500 dark:text-slate-400 pt-1">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono text-slate-500 dark:text-slate-400 pt-1">
                           {repo.language && <span className="text-indigo-600 dark:text-indigo-300 font-semibold">● {repo.language}</span>}
                           <span className="flex items-center gap-1">
                             <Star size={10} className="text-amber-500" /> {repo.stargazers_count}
@@ -221,39 +221,39 @@ export default function CodingActivity() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-5 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/80 p-6 sm:p-8 shadow-2xl backdrop-blur-xl flex flex-col justify-between space-y-6 group hover:border-purple-500/40 transition-all text-slate-900 dark:text-slate-100"
+            className="lg:col-span-5 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/80 p-5 sm:p-8 shadow-2xl backdrop-blur-xl flex flex-col justify-between space-y-6 group hover:border-purple-500/40 transition-all text-slate-900 dark:text-slate-100"
           >
             {/* Header */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-500 dark:text-amber-400">
-                  <Trophy size={24} />
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-500 dark:text-amber-400 shrink-0">
+                  <Trophy size={22} className="sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 transition-colors">
-                    <span>LeetCode Analytics</span>
-                    {leetcodeData.loading && <RefreshCw size={14} className="animate-spin text-slate-500" />}
+                <div className="min-w-0">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 transition-colors">
+                    <span className="truncate">LeetCode Analytics</span>
+                    {leetcodeData.loading && <RefreshCw size={14} className="animate-spin text-slate-500 shrink-0" />}
                   </h3>
                   <a
                     href={personalInfo.leetcode}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 mt-0.5"
+                    className="text-xs font-mono text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 mt-0.5 truncate"
                   >
-                    <span>@{leetcodeUsername}</span>
-                    <ExternalLink size={12} />
+                    <span className="truncate">@{leetcodeUsername}</span>
+                    <ExternalLink size={12} className="shrink-0" />
                   </a>
                 </div>
               </div>
 
-              <div className="text-right">
+              <div className="text-left sm:text-right shrink-0">
                 <div className="text-2xl font-extrabold font-mono text-amber-600 dark:text-amber-400 transition-colors">{leetcodeData.totalSolved}</div>
                 <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">Solved</div>
               </div>
             </div>
 
             {/* Total Solved Gauge & Stats Grid */}
-            <div className="p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-4 transition-colors">
+            <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-4 transition-colors">
               {/* Easy Bar */}
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs font-mono">
@@ -309,9 +309,9 @@ export default function CodingActivity() {
                   leetcodeData.recentSubmissions.map((sub, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/60 flex items-center justify-between text-xs font-mono transition-colors"
+                      className="p-3 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/60 flex items-center justify-between gap-2 text-xs font-mono transition-colors"
                     >
-                      <div className="flex items-center gap-2 truncate">
+                      <div className="flex items-center gap-2 min-w-0 flex-1">
                         <CheckCircle2 size={14} className="text-emerald-500 dark:text-emerald-400 shrink-0" />
                         <span className="text-slate-800 dark:text-slate-200 truncate font-medium">{sub.title}</span>
                       </div>
@@ -323,12 +323,12 @@ export default function CodingActivity() {
                 ) : (
                   <>
                     {["Palindrome Number", "Valid Parentheses", "Integer to Roman", "First Missing Positive"].map((title, idx) => (
-                      <div key={idx} className="p-3 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/60 flex items-center justify-between text-xs font-mono transition-colors">
-                        <div className="flex items-center gap-2 truncate">
+                      <div key={idx} className="p-3 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/60 flex items-center justify-between gap-2 text-xs font-mono transition-colors">
+                        <div className="flex items-center gap-2 min-w-0 flex-1">
                           <CheckCircle2 size={14} className="text-emerald-500 dark:text-emerald-400 shrink-0" />
                           <span className="text-slate-800 dark:text-slate-200 truncate font-medium">{title}</span>
                         </div>
-                        <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] shrink-0 font-bold">
                           Python
                         </span>
                       </div>

@@ -29,10 +29,10 @@ export function ProjectCard({ project }) {
 
   return (
     <TiltCard maxTilt={5}>
-      <div className="glass-card-morphism p-6 sm:p-8 rounded-3xl h-full flex flex-col justify-between space-y-6 group hover:border-cyan-400/60 transition-all duration-300 text-slate-900 dark:text-slate-100 shadow-xl">
+      <div className="glass-card-morphism p-5 sm:p-8 rounded-3xl h-full flex flex-col justify-between space-y-6 group hover:border-cyan-400/60 transition-all duration-300 text-slate-900 dark:text-slate-100 shadow-xl">
         <div className="space-y-4">
           {/* Category & Status */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <Badge variant={project.category === "AI" ? "purple" : "default"}>
               {project.category === "AI" && <Sparkles size={12} className="inline mr-1" />}
               {project.category || "Full Stack"}
@@ -53,9 +53,9 @@ export function ProjectCard({ project }) {
             onClick={handleLinkClick}
             className="block group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors"
           >
-            <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 font-mono tracking-tight flex items-center gap-2 transition-colors">
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 font-mono tracking-tight flex items-center gap-2 transition-colors min-w-0">
               <FolderCode size={20} className="text-cyan-600 dark:text-cyan-400 shrink-0" />
-              {project.name}
+              <span className="min-w-0 break-words">{project.name}</span>
             </h3>
           </Link>
 

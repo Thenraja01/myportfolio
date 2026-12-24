@@ -268,7 +268,7 @@ export default function SakuraPortalShell({ children }) {
             }
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             aria-label="Sakura AI Assistant"
-            className="fixed inset-0 z-40 overflow-hidden"
+            className="fixed inset-x-0 top-0 h-dvh z-40 overflow-hidden overscroll-contain"
           >
             <SakuraHero
               isHeroActive={isChatOpen}

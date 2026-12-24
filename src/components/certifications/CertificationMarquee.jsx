@@ -29,7 +29,7 @@ export function CertificationMarquee({ certifications = [], onCardClick }) {
             return (
               <div
                 key={`cert-${cert.id || cert.title}-${idx}`}
-                className="w-[320px] md:w-[400px] shrink-0 px-4 relative hover:z-50 transition-all duration-300"
+                className="w-[260px] sm:w-[320px] md:w-[400px] shrink-0 px-2.5 sm:px-4 relative hover:z-50 transition-all duration-300"
               >
                 <CertificationCard
                   cert={cert}

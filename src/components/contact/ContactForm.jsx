@@ -25,7 +25,7 @@ export function ContactForm() {
     <div className="relative">
       <Toast message={toastMessage} onClose={clearToast} />
 
-      <div className="p-8 sm:p-10 rounded-3xl border border-indigo-200/80 dark:border-slate-800/90 bg-white/75 dark:bg-slate-900/90 backdrop-blur-2xl shadow-2xl shadow-indigo-100/50 dark:shadow-slate-950/50 space-y-6 transition-all duration-300">
+      <div className="p-5 sm:p-8 lg:p-10 rounded-3xl border border-indigo-200/80 dark:border-slate-800/90 bg-white/75 dark:bg-slate-900/90 backdrop-blur-2xl shadow-2xl shadow-indigo-100/50 dark:shadow-slate-950/50 space-y-6 transition-all duration-300">
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Honeypot field (hidden from normal users) */}
           <input

@@ -3,15 +3,15 @@ import { BookOpen, Loader2 } from "lucide-react";
 
 export function ProjectReadmeSkeleton() {
   return (
-    <div className="glass-card-morphism p-6 sm:p-10 rounded-3xl space-y-8 animate-pulse">
+    <div className="glass-card-morphism p-4 sm:p-8 lg:p-10 rounded-3xl space-y-8 animate-pulse">
       {/* Skeleton Header Bar */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div className="flex items-center gap-2.5">
-          <BookOpen size={18} className="text-indigo-500/60 dark:text-indigo-400/60" />
-          <div className="h-4 w-48 bg-slate-200 dark:bg-slate-800/80 rounded-md" />
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <BookOpen size={18} className="text-indigo-500/60 dark:text-indigo-400/60 shrink-0" />
+          <div className="h-4 w-32 sm:w-48 bg-slate-200 dark:bg-slate-800/80 rounded-md" />
         </div>
-        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-mono">
-          <Loader2 size={12} className="animate-spin text-indigo-600 dark:text-indigo-400" />
+        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-mono shrink-0">
+          <Loader2 size={12} className="animate-spin text-indigo-600 dark:text-indigo-400 shrink-0" />
           <span>Loading documentation...</span>
         </div>
       </div>

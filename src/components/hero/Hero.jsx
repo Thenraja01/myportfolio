@@ -15,18 +15,18 @@ export default function Hero({ sectionId = "hero" }) {
   const shortSummary ="Full Stack & AI Engineer crafting high-performance MERN & Python web applications, intelligent automation, and scalable real-time systems.";
 
   return (
-    <section id={sectionId} className="relative min-h-[90vh] flex flex-col justify-center pt-28 pb-16 overflow-hidden">
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section id={sectionId} className="relative min-h-[90vh] flex flex-col justify-center pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
         {/* Left Column: Heading & CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="lg:col-span-7 space-y-6 text-center lg:text-left"
+          className="lg:col-span-7 min-w-0 space-y-6 text-center lg:text-left"
         >
           {/* Status Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 dark:text-indigo-400 text-xs font-mono uppercase tracking-widest font-semibold">
-            <span className="relative flex h-2 w-2">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 dark:text-indigo-400 text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest font-semibold max-w-full">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
             </span>
@@ -49,21 +49,21 @@ export default function Hero({ sectionId = "hero" }) {
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
             <a href="#projects">
-              <Button variant="primary" size="lg">
+              <Button variant="primary" size="lg" className="px-5 py-3 text-sm sm:px-8 sm:py-4 sm:text-base">
                 View My Projects <ArrowRight size={18} />
               </Button>
             </a>
 
             <a href={personalInfo.resume || "/Then_Raja_Resume.docx"} target="_blank" rel="noopener noreferrer">
-              <Button variant="secondary" size="lg">
+              <Button variant="secondary" size="lg" className="px-5 py-3 text-sm sm:px-8 sm:py-4 sm:text-base">
                 <Download size={18} /> Resume
               </Button>
             </a>
 
             {/* Social Icons */}
-            <div className="flex items-center gap-2 pl-2">
+            <div className="flex items-center gap-2 sm:pl-2">
               <a
                 href={personalInfo.github || "https://github.com/Thenraja01"}
                 target="_blank"
@@ -86,28 +86,28 @@ export default function Hero({ sectionId = "hero" }) {
           </div>
 
           {/* Quick Metrics */}
-          <div className="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto lg:mx-0 transition-colors">
-            <div>
-              <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono transition-colors">
+          <div className="pt-6 grid grid-cols-3 gap-2 sm:gap-4 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto lg:mx-0 transition-colors">
+            <div className="min-w-0">
+              <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono transition-colors">
                 {projectCount || 10}+
               </div>
-              <div className="text-xs font-semibold text-slate-600 dark:text-slate-400 font-mono uppercase tracking-wide">
+              <div className="text-[10px] sm:text-xs font-semibold text-slate-600 dark:text-slate-400 font-mono uppercase tracking-normal sm:tracking-wide">
                 Projects Built
               </div>
             </div>
-            <div>
-              <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono transition-colors">
+            <div className="min-w-0">
+              <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono transition-colors">
                 3+
               </div>
-              <div className="text-xs font-semibold text-slate-600 dark:text-slate-400 font-mono uppercase tracking-wide">
+              <div className="text-[10px] sm:text-xs font-semibold text-slate-600 dark:text-slate-400 font-mono uppercase tracking-normal sm:tracking-wide">
                 Internships
               </div>
             </div>
-            <div>
-              <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono transition-colors">
+            <div className="min-w-0">
+              <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono transition-colors">
                 11
               </div>
-              <div className="text-xs font-semibold text-slate-600 dark:text-slate-400 font-mono uppercase tracking-wide">
+              <div className="text-[10px] sm:text-xs font-semibold text-slate-600 dark:text-slate-400 font-mono uppercase tracking-normal sm:tracking-wide">
                 Certifications
               </div>
             </div>
@@ -119,12 +119,12 @@ export default function Hero({ sectionId = "hero" }) {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="lg:col-span-5 flex justify-center lg:justify-end"
+          className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end"
         >
           <Photo3DEnvironment
             src="/images/user1.jpg"
             alt={personalInfo.name}
-            imageClassName="w-64 h-80 sm:w-72 sm:h-96"
+            imageClassName="w-56 h-72 sm:w-72 sm:h-96"
           />
         </motion.div>
       </div>

@@ -115,7 +115,7 @@ const Contact = () => {
   };
 
   const inputClasses = (field) =>
-    `w-full rounded-xl border bg-white/5 px-4 py-3 pl-11 text-sm text-white placeholder-white/30 outline-none transition-all duration-300 backdrop-blur-sm ${
+    `w-full rounded-xl border bg-white/5 px-4 py-3 pl-11 text-base sm:text-sm text-white placeholder-white/30 outline-none transition-all duration-300 backdrop-blur-sm ${
       errors[field]
         ? "border-red-400/50 focus:border-red-400 focus:ring-2 focus:ring-red-400/20"
         : "border-white/10 focus:border-purple-400 focus:ring-2 focus:ring-purple-400/20"
@@ -167,25 +167,25 @@ const Contact = () => {
             </p>
 
             <div className="mt-10 space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
                   <Mail className="h-5 w-5 text-purple-400" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs uppercase tracking-wider text-white/40">
                     Email
                   </p>
-                  <p className="mt-0.5 text-sm text-white/80">
+                  <p className="mt-0.5 text-sm text-white/80 break-all">
                     {CONTACT_EMAIL}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
                   <MapPin className="h-5 w-5 text-purple-400" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs uppercase tracking-wider text-white/40">
                     Location
                   </p>
@@ -332,7 +332,7 @@ const Contact = () => {
                           value={formData.subject}
                           onChange={handleChange}
                           placeholder="Project inquiry"
-                          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 pl-11 text-sm text-white placeholder-white/30 outline-none transition-all duration-300 backdrop-blur-sm focus:border-purple-400 focus:ring-2 focus:ring-purple-400/20"
+                          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 pl-11 text-base sm:text-sm text-white placeholder-white/30 outline-none transition-all duration-300 backdrop-blur-sm focus:border-purple-400 focus:ring-2 focus:ring-purple-400/20"
                         />
                       </div>
                     </div>

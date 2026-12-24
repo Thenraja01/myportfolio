@@ -28,11 +28,11 @@ export default function Skills() {
       {/* Interactive Center 3D Hub */}
       <div className="my-12 flex justify-center">
         <FloatingObject duration={6} yOffset={8}>
-          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white/90 dark:bg-indigo-950/40 border border-indigo-300 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-300 font-mono text-sm shadow-xl backdrop-blur-xl transition-colors">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 dark:bg-indigo-400 animate-ping" />
-            <span className="font-bold tracking-wider">THEN RAJA</span>
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-3 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/90 dark:bg-indigo-950/40 border border-indigo-300 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-300 font-mono text-xs sm:text-sm max-w-full shadow-xl backdrop-blur-xl transition-colors">
+            <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 dark:bg-indigo-400 animate-ping shrink-0" />
+            <span className="font-bold tracking-wider whitespace-nowrap">THEN RAJA</span>
             <span className="text-slate-400">•</span>
-            <span className="text-xs text-slate-600 dark:text-slate-400 font-semibold">FULL STACK & AI</span>
+            <span className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 font-semibold whitespace-nowrap">FULL STACK & AI</span>
           </div>
         </FloatingObject>
       </div>

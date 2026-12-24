@@ -100,46 +100,58 @@ export function CareerTrainSection() {
   useEffect(() => {
     if (isReduced || !containerRef.current) return;
 
-    const totalSteps = totalMilestones;
-    const scrollDistance = Math.max(1000, totalSteps * 450);
+    const mm = gsap.matchMedia();
 
-    const trigger = ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: "top top",
-      end: `+=${scrollDistance}`,
-      pin: true,
-      pinSpacing: true,
-      scrub: 0.8,
-      onUpdate: (self) => {
-        const rawProgress = self.progress; // 0 to 1
+    mm.add("(min-width: 1024px)", () => {
+      const totalSteps = totalMilestones;
+      const scrollDistance = Math.max(1000, totalSteps * 450);
 
-        // Update progress bar and label directly via DOM (0 React re-renders)
-        if (progressBarRef.current) {
-          progressBarRef.current.style.width = `${Math.max(5, rawProgress * 100)}%`;
-        }
+      const trigger = ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: "top top",
+        end: `+=${scrollDistance}`,
+        pin: true,
+        pinSpacing: true,
+        scrub: 0.8,
+        onUpdate: (self) => {
+          const rawProgress = self.progress; // 0 to 1
 
-        // Calculate milestone index
-        const indexFloat = rawProgress * totalSteps;
-        const currentIdx = Math.min(totalSteps - 1, Math.floor(indexFloat));
+          // Update progress bar and label directly via DOM (0 React re-renders)
+          if (progressBarRef.current) {
+            progressBarRef.current.style.width = `${Math.max(5, rawProgress * 100)}%`;
+          }
 
-        if (progressLabelRef.current) {
-          progressLabelRef.current.innerText = `${Math.round(rawProgress * 100)}% · MILESTONE ${currentIdx + 1} OF ${totalSteps}`;
-        }
+          // Calculate milestone index
+          const indexFloat = rawProgress * totalSteps;
+          const currentIdx = Math.min(totalSteps - 1, Math.floor(indexFloat));
 
-        // Calculate sub-progress within current milestone for line-by-line bullet reveal
-        const intraProgress = (indexFloat - currentIdx);
-        const currentExp = experiences[currentIdx];
-        const bulletsCount = currentExp?.responsibilities?.length || 3;
-        const revealed = Math.max(1, Math.min(bulletsCount, Math.ceil(intraProgress * (bulletsCount + 0.15))));
+          if (progressLabelRef.current) {
+            progressLabelRef.current.innerText = `${Math.round(rawProgress * 100)}% · MILESTONE ${currentIdx + 1} OF ${totalSteps}`;
+          }
 
-        // Only update React state when values actually change
-        setActiveIndex((prev) => (prev !== currentIdx ? currentIdx : prev));
-        setBulletRevealCount((prev) => (prev !== revealed ? revealed : prev));
-      },
+          // Calculate sub-progress within current milestone for line-by-line bullet reveal
+          const intraProgress = (indexFloat - currentIdx);
+          const currentExp = experiences[currentIdx];
+          const bulletsCount = currentExp?.responsibilities?.length || 3;
+          const revealed = Math.max(1, Math.min(bulletsCount, Math.ceil(intraProgress * (bulletsCount + 0.15))));
+
+          // Only update React state when values actually change
+          setActiveIndex((prev) => (prev !== currentIdx ? currentIdx : prev));
+          setBulletRevealCount((prev) => (prev !== revealed ? revealed : prev));
+        },
+      });
+
+      return () => trigger.kill();
+    });
+
+    // On mobile/tablet (< lg), reveal all bullets cleanly without pinning a tall section
+    mm.add("(max-width: 1023px)", () => {
+      const currentExp = experiences[0];
+      setBulletRevealCount(currentExp?.responsibilities?.length || 4);
     });
 
     return () => {
-      trigger.kill();
+      mm.revert();
     };
   }, [isReduced, totalMilestones, experiences]);
 
@@ -150,7 +162,7 @@ export function CareerTrainSection() {
     <section
       id="experience"
       ref={containerRef}
-      className="relative min-h-[92vh] max-h-screen w-full flex flex-col justify-between py-6 sm:py-8 overflow-hidden select-none"
+      className="relative min-h-[auto] lg:min-h-[92vh] lg:max-h-screen w-full flex flex-col justify-between py-12 sm:py-10 lg:py-8 overflow-hidden select-none"
     >
       {/* Dynamic Background Ambient Light Beams */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -177,7 +189,7 @@ export function CareerTrainSection() {
       {/* Top Header & Milestone Switcher */}
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-white/10">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
               CAREER TELEMETRY
             </span>
@@ -199,7 +211,7 @@ export function CareerTrainSection() {
                     setActiveIndex(idx);
                     setBulletRevealCount(exp.responsibilities?.length || 3);
                   }}
-                  className={`group relative px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all duration-200 flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                  className={`group relative px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] font-mono font-bold transition-all duration-200 flex items-center gap-1.5 cursor-pointer shrink-0 ${
                     isActive
                       ? "text-white shadow-md scale-105"
                       : isPassed
@@ -301,7 +313,7 @@ export function CareerTrainSection() {
               </div>
 
               {/* High Contrast Date & Location */}
-              <div className="meta-pill-theme flex flex-wrap items-center gap-3 text-xs font-mono font-bold rounded-lg px-3 py-1.5 w-fit shadow-2xs">
+              <div className="meta-pill-theme flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono font-bold rounded-lg px-3 py-1.5 w-fit max-w-full shadow-2xs">
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar size={13} style={{ color: accentColor }} />
                   <span>{activeExp.duration}</span>
@@ -333,7 +345,7 @@ export function CareerTrainSection() {
 
             {/* Right Column: Key Contributions & Line-by-Line Scroll Reveal */}
             <div className="lg:col-span-7 space-y-2">
-              <div className="text-[10px] font-mono font-bold tracking-widest text-tertiary-theme uppercase flex items-center justify-between pb-1 border-b border-theme-subtle">
+              <div className="text-[10px] font-mono font-bold tracking-widest text-tertiary-theme uppercase flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pb-1 border-b border-theme-subtle">
                 <span>KEY CONTRIBUTIONS & IMPACT</span>
                 <span className="text-[10px] font-mono text-muted-theme">
                   {bulletRevealCount} / {activeExp.responsibilities?.length || 3} ACTIVE

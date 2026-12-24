@@ -18,7 +18,7 @@ export function Photo3DEnvironment({
   images = DEFAULT_PHOTOS,
   alt = "Profile photo",
   className = "",
-  imageClassName = "w-64 h-80 sm:w-72 sm:h-96",
+  imageClassName = "w-56 h-72 sm:w-72 sm:h-96",
   variant = "hero",
 }) {
   const { isDark } = useTheme();
@@ -45,7 +45,7 @@ export function Photo3DEnvironment({
   const currentPhoto = photosList[photoIndex];
 
   return (
-    <div className="relative group flex flex-col justify-center items-center py-6">
+    <div className="relative group flex flex-col justify-center items-center py-6 max-w-full">
       {/* Ambient background glow */}
       <div className="absolute -inset-4 rounded-full bg-gradient-to-r from-indigo-600/30 via-purple-600/20 to-pink-600/30 blur-3xl opacity-60 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
@@ -68,7 +68,7 @@ export function Photo3DEnvironment({
         {/* Layer 1: Backing 3D Glass Frame (Offset Depth Layer) */}
         <div
           style={{ transform: "translateZ(-40px) rotate(-4deg)" }}
-          className={`absolute -inset-3 rounded-3xl border shadow-2xl backdrop-blur-xl pointer-events-none transition-all duration-300 group-hover:-translate-x-2 group-hover:-translate-y-2 ${
+          className={`absolute -inset-2 sm:-inset-3 rounded-3xl border shadow-2xl backdrop-blur-xl pointer-events-none transition-all duration-300 group-hover:-translate-x-2 group-hover:-translate-y-2 ${
             isDark
               ? "bg-slate-900/80 border-slate-700/50"
               : "bg-white/70 border-indigo-200/80"
@@ -82,7 +82,7 @@ export function Photo3DEnvironment({
               animate={{ y: [0, -8, 0], rotate: [0, 5, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               style={{ transform: "translateZ(35px)" }}
-              className={`absolute -top-4 -right-4 z-30 p-2.5 rounded-2xl border shadow-xl backdrop-blur-xl pointer-events-none ${
+              className={`absolute -top-3 -right-3 sm:-top-4 sm:-right-4 z-30 p-2 sm:p-2.5 rounded-2xl border shadow-xl backdrop-blur-xl pointer-events-none ${
                 isDark
                   ? "bg-slate-950/90 border-indigo-500/40 text-indigo-400"
                   : "bg-white/95 border-indigo-300 text-indigo-600"
@@ -95,7 +95,7 @@ export function Photo3DEnvironment({
               animate={{ y: [0, 8, 0], rotate: [0, -5, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               style={{ transform: "translateZ(30px)" }}
-              className={`absolute -bottom-4 -left-4 z-30 p-2.5 rounded-2xl border shadow-xl backdrop-blur-xl pointer-events-none ${
+              className={`absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 z-30 p-2 sm:p-2.5 rounded-2xl border shadow-xl backdrop-blur-xl pointer-events-none ${
                 isDark
                   ? "bg-slate-950/90 border-purple-500/40 text-purple-400"
                   : "bg-white/95 border-purple-300 text-purple-600"
@@ -127,7 +127,7 @@ export function Photo3DEnvironment({
           </AnimatePresence>
 
           {/* Interactive Click Switch Badge Banner */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700/70 text-slate-800 dark:text-slate-200 text-[10px] font-mono font-bold flex items-center gap-1.5 backdrop-blur-md opacity-90 group-hover:opacity-100 shadow-md transition-opacity">
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 max-w-[calc(100%-1rem)] whitespace-nowrap px-3 py-1 rounded-full bg-white/90 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700/70 text-slate-800 dark:text-slate-200 text-[10px] font-mono font-bold flex items-center gap-1.5 backdrop-blur-md opacity-90 group-hover:opacity-100 shadow-md transition-opacity">
             <Camera size={12} className="text-indigo-600 dark:text-indigo-400 animate-bounce" />
             <span>Click to switch</span>
             <RefreshCw size={10} className="text-purple-600 dark:text-purple-400" />

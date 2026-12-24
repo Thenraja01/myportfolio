@@ -55,7 +55,7 @@ export default function Certifications() {
       />
 
       {/* Certification Marquee */}
-      <div className="mt-4 -mx-4 md:-mx-12  relative z-10">
+      <div className="mt-4 -mx-4 sm:-mx-8 lg:-mx-12 relative z-10">
         <CertificationMarquee 
           certifications={filteredCerts} 
           onCardClick={(index) => setSelectedCertIndex(index)} 

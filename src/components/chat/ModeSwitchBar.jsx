@@ -19,7 +19,9 @@ export default function ModeSwitchBar({ mode = "portfolio", toast = null, onBack
             transition={{ duration: 0.25, ease: "easeOut" }}
             role="status"
             aria-live="polite"
-            className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-mono font-semibold tracking-wide backdrop-blur-xl shadow-2xl pointer-events-none whitespace-nowrap ${
+            className={`fixed ${
+              mode === "portfolio" ? "bottom-20 md:bottom-6" : "bottom-5 sm:bottom-6"
+            } inset-x-4 mx-auto w-fit max-w-[calc(100vw-2rem)] z-50 inline-flex items-center justify-center gap-2 rounded-2xl sm:rounded-full border px-3.5 sm:px-4 py-2 text-[11px] sm:text-xs font-mono font-semibold tracking-normal sm:tracking-wide text-center leading-snug backdrop-blur-xl shadow-2xl pointer-events-none sm:whitespace-nowrap ${
               isDark
                 ? "bg-slate-900/95 border-slate-700/80 text-slate-100 shadow-black/50"
                 : "bg-white/95 border-slate-200 text-slate-900 shadow-slate-900/15"
@@ -54,7 +56,7 @@ export default function ModeSwitchBar({ mode = "portfolio", toast = null, onBack
           transition={{ type: "spring", stiffness: 280, damping: 28, mass: 0.85 }}
           aria-label="Open Sakura AI chat"
           title="Or scroll up / press ↑ twice at top"
-          className={`fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 rounded-full border pl-4 pr-2 py-2 text-xs font-semibold backdrop-blur-xl shadow-2xl transition-colors cursor-pointer ${
+          className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 inline-flex items-center gap-2 sm:gap-2.5 rounded-full border pl-3.5 pr-1.5 py-1.5 sm:pl-4 sm:pr-2 sm:py-2 text-xs font-semibold backdrop-blur-xl shadow-2xl transition-colors cursor-pointer ${
             isDark
               ? "bg-slate-900/90 border-slate-700/80 text-slate-100 shadow-cyan-950/60 hover:border-cyan-400/70"
               : "bg-white/95 border-white text-slate-800 shadow-blue-900/15 hover:border-blue-300"

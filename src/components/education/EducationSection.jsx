@@ -87,11 +87,13 @@ function TimelineCard({ item, index }) {
     const el = cardRef.current;
     if (!el) return;
 
-    gsap.fromTo(
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+    const anim = gsap.fromTo(
       el,
       {
         opacity: 0,
-        x: isLeft ? -60 : 60,
+        x: isMobile ? 20 : isLeft ? -60 : 60,
         y: 20,
         scale: 0.95,
       },
@@ -110,19 +112,26 @@ function TimelineCard({ item, index }) {
         },
       }
     );
+
+    return () => {
+      anim.scrollTrigger?.kill();
+      anim.kill();
+    };
   }, [isLeft]);
 
   return (
     <div
       ref={cardRef}
-      className={`flex items-center gap-0 w-full ${
-        isLeft ? "flex-row" : "flex-row-reverse"
-      }`}
+      className="flex items-start md:items-center gap-0 w-full"
     >
       {/* Card */}
-      <div className={`w-[calc(50%-2rem)] ${isLeft ? "pr-4" : "pl-4"}`}>
+      <div
+        className={`order-2 flex-1 min-w-0 pl-3 md:flex-none md:w-[calc(50%-2rem)] ${
+          isLeft ? "md:order-1 md:pl-0 md:pr-4" : "md:order-3 md:pr-0 md:pl-4"
+        }`}
+      >
         <div
-          className="glass-card-morphism rounded-2xl p-5 group cursor-default relative"
+          className="glass-card-morphism rounded-2xl p-4 sm:p-5 group cursor-default relative"
           style={{ boxShadow: `0 8px 40px -8px ${item.glow}, 0 2px 8px rgba(0,0,0,0.06)` }}
         >
           {/* Top accent bar */}
@@ -132,17 +141,17 @@ function TimelineCard({ item, index }) {
 
           {/* Header */}
           <div className="flex items-start justify-between gap-3 mt-1">
-            <div className="flex items-center gap-2">
+            <div className="flex items-start gap-2.5 min-w-0">
               <div
                 className={`w-8 h-8 rounded-xl flex items-center justify-center bg-gradient-to-br ${item.color} shadow-lg shrink-0`}
               >
                 <Icon size={14} className="text-white" />
               </div>
-              <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-tight break-words">
                   {item.degree}
                 </h3>
-                <p className={`text-[11px] font-semibold bg-gradient-to-r ${item.color} bg-clip-text text-transparent mt-0.5`}>
+                <p className={`text-[11px] font-semibold bg-gradient-to-r ${item.color} bg-clip-text text-transparent mt-0.5 break-words`}>
                   {item.institution}
                 </p>
               </div>
@@ -187,7 +196,7 @@ function TimelineCard({ item, index }) {
                     className={`mt-0.5 shrink-0 bg-gradient-to-r ${item.color} bg-clip-text`}
                     style={{ color: item.color.includes("emerald") ? "#10b981" : item.color.includes("cyan") ? "#06b6d4" : item.color.includes("indigo") ? "#6366f1" : "#f59e0b" }}
                   />
-                  <span>{h}</span>
+                  <span className="min-w-0 break-words">{h}</span>
                 </li>
               ))}
             </ul>
@@ -195,16 +204,20 @@ function TimelineCard({ item, index }) {
         </div>
       </div>
 
-      {/* Center connector dot */}
-      <div className="w-16 flex flex-col items-center justify-center shrink-0 z-10">
+      {/* Center connector dot (left rail on mobile) */}
+      <div className="order-1 w-8 md:order-2 md:w-16 flex flex-col items-center justify-center shrink-0 z-10 mt-5 md:mt-0">
         <div
           className={`w-5 h-5 rounded-full bg-gradient-to-br ${item.color} ring-4 ring-white dark:ring-slate-900 shadow-lg timeline-dot`}
           data-index={index}
         />
       </div>
 
-      {/* Empty right/left side */}
-      <div className="w-[calc(50%-2rem)]" />
+      {/* Empty right/left side (desktop alternating only) */}
+      <div
+        className={`hidden md:block md:w-[calc(50%-2rem)] ${
+          isLeft ? "md:order-3" : "md:order-1"
+        }`}
+      />
     </div>
   );
 }
@@ -275,59 +288,60 @@ export function EducationSection() {
 
       {/* Timeline body */}
       <div className="relative max-w-5xl mx-auto px-4">
+        <div className="relative">
+          {/* Animated Center SVG Line (left-aligned rail on mobile) */}
+          <div className="absolute left-4 -translate-x-1/2 md:left-1/2 top-0 bottom-0 w-8 md:w-12 pointer-events-none">
+            <svg
+              className="absolute inset-0 w-full h-full"
+              preserveAspectRatio="xMidYMid meet"
+              viewBox="0 0 48 1600"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#10b981" />
+                  <stop offset="33%" stopColor="#06b6d4" />
+                  <stop offset="66%" stopColor="#6366f1" />
+                  <stop offset="100%" stopColor="#f59e0b" />
+                </linearGradient>
+              </defs>
+              {/* Organic weaving path — sweeps slightly left & right */}
+              <path
+                ref={pathRef}
+                d="M24 0
+                   C 24 100, 14 150, 24 250
+                   C 34 350, 24 400, 24 500
+                   C 14 580, 24 650, 24 750
+                   C 34 850, 24 900, 24 1000
+                   C 14 1080, 24 1150, 24 1250
+                   C 34 1350, 24 1400, 24 1500
+                   C 24 1550, 24 1580, 24 1600"
+                stroke="url(#pathGrad)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
 
-        {/* Animated Center SVG Line */}
-        <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-12 pointer-events-none">
-          <svg
-            className="absolute inset-0 w-full h-full"
-            preserveAspectRatio="xMidYMid meet"
-            viewBox="0 0 48 1600"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#10b981" />
-                <stop offset="33%" stopColor="#06b6d4" />
-                <stop offset="66%" stopColor="#6366f1" />
-                <stop offset="100%" stopColor="#f59e0b" />
-              </linearGradient>
-            </defs>
-            {/* Organic weaving path — sweeps slightly left & right */}
-            <path
-              ref={pathRef}
-              d="M24 0
-                 C 24 100, 14 150, 24 250
-                 C 34 350, 24 400, 24 500
-                 C 14 580, 24 650, 24 750
-                 C 34 850, 24 900, 24 1000
-                 C 14 1080, 24 1150, 24 1250
-                 C 34 1350, 24 1400, 24 1500
-                 C 24 1550, 24 1580, 24 1600"
-              stroke="url(#pathGrad)"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
-
-        {/* Cards stacked vertically */}
-        <div className="flex flex-col gap-24 py-8">
-          {educationItems.map((item, index) => (
-            <TimelineCard key={item.id} item={item} index={index} />
-          ))}
+          {/* Cards stacked vertically */}
+          <div className="flex flex-col gap-10 md:gap-24 py-6 md:py-8">
+            {educationItems.map((item, index) => (
+              <TimelineCard key={item.id} item={item} index={index} />
+            ))}
+          </div>
         </div>
 
         {/* Footer: Present marker */}
         <div className="flex flex-col items-center mt-8 pb-4 relative z-10">
           <div className="w-px h-12 bg-gradient-to-b from-amber-500/60 to-transparent" />
-          <div className="flex items-center gap-2 px-5 py-2.5 rounded-full glass-card-morphism border border-amber-400/40 shadow-lg shadow-amber-500/10">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-lg shadow-amber-400/60" />
-            <span className="text-xs font-bold text-amber-600 dark:text-amber-400 font-mono tracking-widest uppercase">
+          <div className="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full glass-card-morphism border border-amber-400/40 shadow-lg shadow-amber-500/10 max-w-full">
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-lg shadow-amber-400/60 shrink-0" />
+            <span className="text-[11px] sm:text-xs font-bold text-amber-600 dark:text-amber-400 font-mono tracking-widest uppercase">
               Present / Ongoing
             </span>
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-lg shadow-amber-400/60" />
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-lg shadow-amber-400/60 shrink-0" />
           </div>
         </div>
       </div>

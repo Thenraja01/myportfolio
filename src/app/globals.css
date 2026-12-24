@@ -91,6 +91,7 @@ html {
   scroll-behavior: smooth;
   font-size: 15px; /* Compact & dense base scale */
   letter-spacing: -0.011em;
+  overflow-x: clip;
 }
 
 body {
@@ -99,12 +100,20 @@ body {
   background-attachment: fixed;
   color: var(--text-primary);
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
   line-height: 1.55;
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-duration: 300ms;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 /* Headings with tight, modern tracking and crisp weight */
@@ -511,4 +520,87 @@ html:not(.dark) li {
 
 @utility clip-hexagon {
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* ─── Theme Switch Radial View Transition ─── */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-radial-reveal 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: clip-path;
+}
+
+@keyframes theme-radial-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-tx, 50%) var(--theme-ty, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-tx, 50%) var(--theme-ty, 50%));
+  }
+}
+
+.theme-transition-wave {
+  position: fixed;
+  left: var(--wave-x, 50%);
+  top: var(--wave-y, 50%);
+  width: var(--wave-size, 200vmax);
+  height: var(--wave-size, 200vmax);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%) scale(0);
+  animation: theme-wave-ring 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.theme-transition-wave--light {
+  border: 2px solid rgba(99, 102, 241, 0.45);
+  box-shadow:
+    0 0 48px rgba(251, 191, 36, 0.35),
+    inset 0 0 60px rgba(99, 102, 241, 0.18);
+}
+
+.theme-transition-wave--dark {
+  border: 2px solid rgba(34, 211, 238, 0.45);
+  box-shadow:
+    0 0 56px rgba(99, 102, 241, 0.4),
+    inset 0 0 64px rgba(139, 92, 246, 0.25);
+}
+
+@keyframes theme-wave-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.02);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root),
+  .theme-transition-wave {
+    animation: none !important;
+  }
 }

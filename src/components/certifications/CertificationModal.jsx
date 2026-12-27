@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, X, Award, CheckCircle2, ExternalLink, ShieldAlert } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Award, CheckCircle2, ExternalLink, Sparkles } from "lucide-react";
 
 export function CertificationModal({ certifications, selectedIndex, onClose, onNext, onPrev }) {
   // Handle keyboard events
@@ -89,8 +89,8 @@ export function CertificationModal({ certifications, selectedIndex, onClose, onN
                       <CheckCircle2 size={14} className="shrink-0" /> VERIFIED CREDENTIAL
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase">
-                      <ShieldAlert size={14} className="shrink-0" /> WORKSHOP / UNVERIFIED
+                    <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-700 dark:text-sky-300 text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase">
+                      <Sparkles size={14} className="shrink-0" /> WORKSHOP / EVENT
                     </span>
                   )}
                 </div>

@@ -1,10 +1,9 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useExperience } from "@/context/ExperienceContext";
 import {
   MapPin,
@@ -79,16 +78,21 @@ export function CareerTrainSection() {
   const isReduced = useReducedMotion();
   const { workExperience } = useExperience();
 
-  // Merge Firebase data with rich fallback definitions
-  const experiences = (workExperience && workExperience.length > 0)
-    ? workExperience.map((exp, idx) => ({
-        ...DEFAULT_EXPERIENCES[idx % DEFAULT_EXPERIENCES.length],
-        ...exp,
-        number: exp.number || `0${idx + 1}`,
-        color: exp.color || DEFAULT_EXPERIENCES[idx % DEFAULT_EXPERIENCES.length].color,
-        accentGradient: DEFAULT_EXPERIENCES[idx % DEFAULT_EXPERIENCES.length].accentGradient,
-      }))
-    : DEFAULT_EXPERIENCES;
+  // Merge Firebase data with rich fallback definitions (memoized so ScrollTrigger isn't recreated on scroll state updates)
+  const experiences = useMemo(() => {
+    return workExperience && workExperience.length > 0
+      ? workExperience.map((exp, idx) => ({
+          ...DEFAULT_EXPERIENCES[idx % DEFAULT_EXPERIENCES.length],
+          ...exp,
+          number: exp.number || `0${idx + 1}`,
+          color: exp.color || DEFAULT_EXPERIENCES[idx % DEFAULT_EXPERIENCES.length].color,
+          accentGradient: DEFAULT_EXPERIENCES[idx % DEFAULT_EXPERIENCES.length].accentGradient,
+        }))
+      : DEFAULT_EXPERIENCES;
+  }, [workExperience]);
+
+  const experiencesRef = useRef(experiences);
+  experiencesRef.current = experiences;
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [bulletRevealCount, setBulletRevealCount] = useState(1);
@@ -113,8 +117,10 @@ export function CareerTrainSection() {
         pin: true,
         pinSpacing: true,
         scrub: 0.8,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
           const rawProgress = self.progress; // 0 to 1
+          const list = experiencesRef.current;
 
           // Update progress bar and label directly via DOM (0 React re-renders)
           if (progressBarRef.current) {
@@ -130,8 +136,8 @@ export function CareerTrainSection() {
           }
 
           // Calculate sub-progress within current milestone for line-by-line bullet reveal
-          const intraProgress = (indexFloat - currentIdx);
-          const currentExp = experiences[currentIdx];
+          const intraProgress = indexFloat - currentIdx;
+          const currentExp = list[currentIdx];
           const bulletsCount = currentExp?.responsibilities?.length || 3;
           const revealed = Math.max(1, Math.min(bulletsCount, Math.ceil(intraProgress * (bulletsCount + 0.15))));
 
@@ -146,14 +152,14 @@ export function CareerTrainSection() {
 
     // On mobile/tablet (< lg), reveal all bullets cleanly without pinning a tall section
     mm.add("(max-width: 1023px)", () => {
-      const currentExp = experiences[0];
+      const currentExp = experiencesRef.current[0];
       setBulletRevealCount(currentExp?.responsibilities?.length || 4);
     });
 
     return () => {
       mm.revert();
     };
-  }, [isReduced, totalMilestones, experiences]);
+  }, [isReduced, totalMilestones]);
 
   const activeExp = experiences[activeIndex] || experiences[0];
   const accentColor = activeExp.color || "#06b6d4";
@@ -162,7 +168,7 @@ export function CareerTrainSection() {
     <section
       id="experience"
       ref={containerRef}
-      className="relative min-h-[auto] lg:min-h-[92vh] lg:max-h-screen w-full flex flex-col justify-between py-12 sm:py-10 lg:py-8 overflow-hidden select-none"
+      className="relative min-h-[auto] lg:min-h-[100vh] lg:max-h-screen w-full flex flex-col justify-between py-12 sm:py-10 lg:pt-20 lg:pb-8 overflow-hidden select-none"
     >
       {/* Dynamic Background Ambient Light Beams */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

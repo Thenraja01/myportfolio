@@ -5,9 +5,13 @@ import {
   AnimatePresence,
   useReducedMotion,
 } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SakuraHero from "@/components/hero/SakuraHero";
 import ModeSwitchBar from "@/components/chat/ModeSwitchBar";
 import InitialLoader from "@/components/layout/InitialLoader";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const DOUBLE_GESTURE_WINDOW_MS = 1800;
 const GESTURE_COOLDOWN_MS = 320; // prevents one trackpad flick from counting twice
@@ -25,6 +29,8 @@ export default function SakuraPortalShell({ children }) {
   const [returnPulse, setReturnPulse] = useState(false);
 
   const isChatOpenRef = useRef(true);
+  const portfolioStageRef = useRef(null);
+  const settleTimerRef = useRef(null);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
   const upCountRef = useRef(0);
@@ -32,6 +38,7 @@ export default function SakuraPortalShell({ children }) {
   const upResetTimerRef = useRef(null);
   const downWheelAccumRef = useRef(0);
   const touchStartYRef = useRef(null);
+  const [portfolioTransformed, setPortfolioTransformed] = useState(true);
 
   const showToast = useCallback((nextToast, duration = 2200) => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -59,6 +66,8 @@ export default function SakuraPortalShell({ children }) {
     (origin = "top") => {
       resetUpCounter();
       downWheelAccumRef.current = 0;
+      if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
+      setPortfolioTransformed(true);
       setOpenOrigin(origin);
       isChatOpenRef.current = true;
       setIsChatOpen(true);
@@ -80,6 +89,7 @@ export default function SakuraPortalShell({ children }) {
     (targetSelector = null) => {
       resetUpCounter();
       downWheelAccumRef.current = 0;
+      if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
       isChatOpenRef.current = false;
       setIsChatOpen(false);
       document.body.style.overflow = "";
@@ -90,6 +100,18 @@ export default function SakuraPortalShell({ children }) {
         new CustomEvent("sakura:mode", { detail: { mode: "portfolio" } })
       );
       showToast({ type: "portfolio" }, 2000);
+
+      // Clear transform/will-change once exit transition ends so GSAP ScrollTrigger pin:true
+      // (e.g. Experience section) pins to the viewport instead of a transformed ancestor.
+      if (prefersReducedMotion) {
+        setPortfolioTransformed(false);
+      } else {
+        settleTimerRef.current = setTimeout(() => {
+          if (!isChatOpenRef.current) {
+            setPortfolioTransformed(false);
+          }
+        }, 640);
+      }
 
       if (targetSelector) {
         requestAnimationFrame(() => {
@@ -104,8 +126,18 @@ export default function SakuraPortalShell({ children }) {
         });
       }
     },
-    [resetUpCounter, showToast]
+    [prefersReducedMotion, resetUpCounter, showToast]
   );
+
+  // Deterministically refresh GSAP ScrollTrigger only AFTER React removes transform/will-change
+  useEffect(() => {
+    if (!portfolioTransformed && !isChatOpen) {
+      const raf = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [portfolioTransformed, isChatOpen]);
 
   // Lock page scroll on initial load while Sakura AI is the starting screen
   useEffect(() => {
@@ -205,6 +237,8 @@ export default function SakuraPortalShell({ children }) {
       const currentY = e.touches[0]?.clientY ?? touchStartYRef.current;
       const delta = touchStartYRef.current - currentY; // > 0 = swipe up (scroll down)
 
+      // Only handle swipe-up to exit while Sakura AI is open.
+      // Leave pull-down in Portfolio Mode native on mobile so it never conflicts with pull-to-refresh.
       if (isChatOpenRef.current) {
         if (delta > 55) {
           touchStartYRef.current = null;
@@ -212,13 +246,6 @@ export default function SakuraPortalShell({ children }) {
         } else if (delta > 0) {
           e.preventDefault();
         }
-        return;
-      }
-
-      // Pull down at top of portfolio twice to open Sakura
-      if (window.scrollY <= 4 && delta < -45) {
-        touchStartYRef.current = null;
-        registerTopUpGesture();
       }
     };
 
@@ -256,6 +283,7 @@ export default function SakuraPortalShell({ children }) {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
       if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current);
       if (upResetTimerRef.current) clearTimeout(upResetTimerRef.current);
+      if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
     };
   }, [closeSakura, registerTopUpGesture, resetUpCounter]);
 
@@ -313,26 +341,32 @@ export default function SakuraPortalShell({ children }) {
       {/* Sleek Initial Loading Screen revealing the Sakura AI start page */}
       <InitialLoader onComplete={handleLoaderComplete} />
 
-      {/* Portfolio / Hero Stage (recedes smoothly in depth while Sakura AI is active) */}
-      <motion.div
-        initial={
-          prefersReducedMotion
-            ? false
-            : { scale: 0.93, opacity: 0.18, y: 36 }
+      {/* Portfolio / Hero Stage — clears transform & will-change once settled so ScrollTrigger pin:true works */}
+      <div
+        ref={portfolioStageRef}
+        style={
+          !portfolioTransformed && !isChatOpen
+            ? undefined
+            : prefersReducedMotion
+            ? {
+                opacity: isChatOpen ? 0 : 1,
+                transition: "opacity 250ms ease",
+              }
+            : {
+                transformOrigin: "center top",
+                willChange: "transform, opacity",
+                transform: isChatOpen
+                  ? "translateY(36px) scale(0.93)"
+                  : "translateY(0px) scale(1)",
+                opacity: isChatOpen ? 0.18 : 1,
+                transition:
+                  "transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 620ms cubic-bezier(0.22, 1, 0.36, 1)",
+              }
         }
-        animate={
-          prefersReducedMotion
-            ? { opacity: isChatOpen ? 0 : 1 }
-            : isChatOpen
-            ? { scale: 0.93, opacity: 0.18, y: 36 }
-            : { scale: 1, opacity: 1, y: 0 }
-        }
-        transition={{ duration: 0.62, ease: PORTAL_EASE }}
-        style={{ transformOrigin: "center top", willChange: "transform, opacity" }}
         className={`relative z-10 ${isChatOpen ? "pointer-events-none select-none" : ""}`}
       >
         {children}
-      </motion.div>
+      </div>
 
       {/* Ambient depth scrim during AI ↔ Hero transitions */}
       <AnimatePresence>

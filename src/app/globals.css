@@ -522,7 +522,7 @@ html:not(.dark) li {
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
 }
 
-/* ─── Theme Switch Radial View Transition ─── */
+/* ─── Theme Switch Diagonal Blade Wipe (GPU View Transition) ─── */
 html.theme-transitioning,
 html.theme-transitioning *,
 html.theme-transitioning *::before,
@@ -543,64 +543,70 @@ html.theme-transitioning *::after {
 
 ::view-transition-new(root) {
   z-index: 9999;
-  animation: theme-radial-reveal 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: clip-path;
 }
 
-@keyframes theme-radial-reveal {
+/* Light → Dark: sharp diagonal blade sweeps left to right */
+html[data-theme-direction="to-dark"]::view-transition-new(root) {
+  animation: theme-blade-to-dark 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-theme-direction="to-dark"]::view-transition-old(root) {
+  animation: theme-old-drift-right 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Dark → Light: reverse diagonal blade sweeps right to left */
+html[data-theme-direction="to-light"]::view-transition-new(root) {
+  animation: theme-blade-to-light 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-theme-direction="to-light"]::view-transition-old(root) {
+  animation: theme-old-drift-left 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-blade-to-dark {
   from {
-    clip-path: circle(0px at var(--theme-tx, 50%) var(--theme-ty, 50%));
+    clip-path: polygon(-30% 0%, 0% 0%, -25% 100%, -55% 100%);
   }
   to {
-    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-tx, 50%) var(--theme-ty, 50%));
+    clip-path: polygon(-30% 0%, 130% 0%, 105% 100%, -55% 100%);
   }
 }
 
-.theme-transition-wave {
-  position: fixed;
-  left: var(--wave-x, 50%);
-  top: var(--wave-y, 50%);
-  width: var(--wave-size, 200vmax);
-  height: var(--wave-size, 200vmax);
-  border-radius: 9999px;
-  pointer-events: none;
-  z-index: 10000;
-  transform: translate(-50%, -50%) scale(0);
-  animation: theme-wave-ring 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
-}
-
-.theme-transition-wave--light {
-  border: 2px solid rgba(99, 102, 241, 0.45);
-  box-shadow:
-    0 0 48px rgba(251, 191, 36, 0.35),
-    inset 0 0 60px rgba(99, 102, 241, 0.18);
-}
-
-.theme-transition-wave--dark {
-  border: 2px solid rgba(34, 211, 238, 0.45);
-  box-shadow:
-    0 0 56px rgba(99, 102, 241, 0.4),
-    inset 0 0 64px rgba(139, 92, 246, 0.25);
-}
-
-@keyframes theme-wave-ring {
-  0% {
-    transform: translate(-50%, -50%) scale(0);
-    opacity: 0.95;
+@keyframes theme-blade-to-light {
+  from {
+    clip-path: polygon(125% 0%, 155% 0%, 130% 100%, 100% 100%);
   }
-  65% {
-    opacity: 0.55;
+  to {
+    clip-path: polygon(-5% 0%, 155% 0%, 130% 100%, -30% 100%);
   }
-  100% {
-    transform: translate(-50%, -50%) scale(1.02);
-    opacity: 0;
+}
+
+@keyframes theme-old-drift-right {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(2.5%);
+    opacity: 0.72;
+  }
+}
+
+@keyframes theme-old-drift-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-2.5%);
+    opacity: 0.72;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-new(root),
-  .theme-transition-wave {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
     animation: none !important;
   }
 }
